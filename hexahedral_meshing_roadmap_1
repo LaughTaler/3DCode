@@ -1,0 +1,57 @@
+// Technical Roadmap for Swept Hexahedral Meshing Algorithm
+digraph Hexahedral_Meshing_Roadmap {
+	nodesep=0.6 rankdir=TB ranksep=1.0 splines=ortho
+	node [fontname=SimHei fontsize=12 shape=box style="rounded,filled"]
+	edge [fontname=SimHei fontsize=10]
+	graph [fontname=SimHei fontsize=20 label="基于扫掠法的六面体网格生成算法模块研发 - 技术路线图" labelloc=t]
+	subgraph cluster_1 {
+		color=lightgrey fontname=SimHei fontsize=14 label="第一阶段：核心引擎 - 单源单目标扫掠算法" style=filled
+		P1_Pre [label="1.1 预处理
+(自动/手动识别源/目标面)"]
+		P1_Curve [label="1.2 边界曲线离散
+(整数规划确定段数)"]
+		P1_Surface [label="1.3 曲面网格生成
+(映射/子映射/前沿推进)"]
+		P1_Volume [label="1.4 体网格生成
+(改进的最小二乘仿射变换)"]
+		P1_Pre -> P1_Curve
+		P1_Curve -> P1_Surface
+		P1_Surface -> P1_Volume
+	}
+	subgraph cluster_2 {
+		color=lightblue2 fontname=SimHei fontsize=14 label="第二阶段：功能扩展 - 多源单目标扫掠算法" style=filled
+		P2_Decomp [label="2.1 虚拟分解
+(引入虚面，多源->单源)"]
+		P2_Mesh [label="2.2 自底向上网格生成
+(先离散虚面，再生成子体)"]
+		P2_Decomp -> P2_Mesh [lhead=cluster_1]
+	}
+	subgraph cluster_3 {
+		color=lightgreen fontname=SimHei fontsize=14 label="第三阶段：高级功能 - 多源多目标扫掠算法" style=filled
+		P3_AdvDecomp [label="3.1 高级虚拟分解
+(目标环投影，构建子体)"]
+		P3_Imprint [label="3.2 压印(Imprint)算法
+(基于Delaunay三角化的布尔运算)"]
+		P3_Sync [label="3.3 拓扑同步
+(压印后拷贝新网格点)"]
+		P3_AdvDecomp -> P3_Imprint
+		P3_Imprint -> P3_Sync
+	}
+	subgraph cluster_4 {
+		color=khaki fontname=SimHei fontsize=14 label="第四阶段：集成、优化与验证" style=filled
+		P4_API [label="4.1 模块封装与API设计"]
+		P4_Quality [label="4.2 网格质量评估
+(实现α, β等指标)"]
+		P4_Opt [label="4.3 性能优化与鲁棒性增强"]
+		P4_Sys [label="4.4 系统集成
+(集成到HEDP/PRE等软件)"]
+	}
+	P1_Volume -> P2_Decomp [label="依赖核心引擎" style=dashed]
+	P2_Mesh -> P3_AdvDecomp [label="依赖多源分解逻辑" style=dashed]
+	P3_Sync -> P4_API [label="完成核心算法" style=dashed]
+	P1_Volume -> P4_API [style=invis]
+	P2_Mesh -> P4_API [style=invis]
+	FinalProduct [label="最终产品
+(高质量全六面体网格生成模块)" fillcolor=gold shape=ellipse style=filled]
+	P4_Sys -> FinalProduct
+}
