@@ -1,0 +1,141 @@
+PS E:\ProjectCode\codePY\mesh_model_train\3d> & E:\tools\miniConda\envs\pytorch_cuda12_41\python.exe e:/ProjectCode/codePY/mesh_model_train/3d/finalvtk/generate_normals_advancing_layer.py
+Reading input: E:/ProjectCode/codePY/mesh_model_train/3d/finalvtk/Plane001_update_cf_rmbox.pls.vtk
+Input vertices: 59831
+Input triangles: 119658
+Bounding-box normalization:
+  bbox_min: [-4202.8525390625, -1791.2496337890625, -424.9982604980469]
+  bbox_max: [165.4167022705078, 1791.225341796875, 265.06298828125]
+  center:   [-2018.717918395996, -0.01214599609375, -79.96763610839844]
+  scale:    5691.40471611
+Saved normalization metadata: e:\ProjectCode\codePY\mesh_model_train\3d\finalvtk\normal_advancing_scale.json
+Computing area-weighted vertex normals...
+Smoothing vertex normals: iterations=3
+  finished smoothing pass 1
+  finished smoothing pass 2
+  finished smoothing pass 3
+--- Generating prism mesh with normal advancing-front method ---
+  - advancing layer 1/25 (front faces: 119658, thickness: 5e-05)
+  -> [Self-Intersection] Layer 1: no current-layer segment hits.
+  - advancing layer 2/25 (front faces: 119658, thickness: 5.75e-05)
+  -> [Self-Intersection] Layer 2: no current-layer segment hits.
+  - advancing layer 3/25 (front faces: 119658, thickness: 6.6125e-05)
+  -> [Self-Intersection] Layer 3: no current-layer segment hits.
+  - advancing layer 4/25 (front faces: 119658, thickness: 7.604375e-05)
+  -> [Self-Intersection] Layer 4: no current-layer segment hits.
+  - advancing layer 5/25 (front faces: 119658, thickness: 8.74503125e-05)
+  -> [Self-Intersection] Iter 1: reduced local hi for 2 vertices; next active rays = 2.
+  -> [Self-Intersection] Layer 5: no current-layer segment hits.
+  - advancing layer 6/25 (front faces: 119658, thickness: 0.000100567859)
+  -> [Self-Intersection] Iter 1: reduced local hi for 5 vertices; next active rays = 5.
+  -> [Self-Intersection] Layer 6: no current-layer segment hits.
+  - advancing layer 7/25 (front faces: 119658, thickness: 0.000115653038)
+  -> [Self-Intersection] Iter 1: reduced local hi for 6 vertices; next active rays = 6.
+  -> [Self-Intersection] Layer 7: no current-layer segment hits.
+  - advancing layer 8/25 (front faces: 119658, thickness: 0.000133000994)
+  -> [Self-Intersection] Iter 1: reduced local hi for 16 vertices; next active rays = 16.
+  -> [Self-Intersection] Layer 8: no current-layer segment hits.
+  - advancing layer 9/25 (front faces: 119658, thickness: 0.000152951143)
+  -> [Self-Intersection] Iter 1: reduced local hi for 27 vertices; next active rays = 27.
+  -> [Self-Intersection] Layer 9: no current-layer segment hits.
+  - advancing layer 10/25 (front faces: 119658, thickness: 0.000175893815)
+  -> [Self-Intersection] Iter 1: reduced local hi for 85 vertices; next active rays = 85.
+  -> [Self-Intersection] Iter 2: reduced local hi for 7 vertices; next active rays = 7.
+  -> [Self-Intersection] Iter 3: reduced local hi for 1 vertices; next active rays = 1.
+  -> [Self-Intersection] Layer 10: no current-layer segment hits.
+  - advancing layer 11/25 (front faces: 119658, thickness: 0.000202277887)
+  -> [Self-Intersection] Iter 1: reduced local hi for 89 vertices; next active rays = 89.
+  -> [Self-Intersection] Iter 2: reduced local hi for 19 vertices; next active rays = 19.
+  -> [Self-Intersection] Iter 3: reduced local hi for 1 vertices; next active rays = 1.
+  -> [Self-Intersection] Layer 11: no current-layer segment hits.
+  - advancing layer 12/25 (front faces: 119658, thickness: 0.00023261957)
+  -> [Self-Intersection] Iter 1: reduced local hi for 97 vertices; next active rays = 97.
+  -> [Self-Intersection] Iter 2: reduced local hi for 4 vertices; next active rays = 4.
+  -> [Self-Intersection] Layer 12: no current-layer segment hits.
+  - advancing layer 13/25 (front faces: 119658, thickness: 0.000267512505)
+  -> [Self-Intersection] Iter 1: reduced local hi for 102 vertices; next active rays = 102.
+  -> [Self-Intersection] Iter 2: reduced local hi for 15 vertices; next active rays = 15.
+  -> [Self-Intersection] Iter 3: reduced local hi for 5 vertices; next active rays = 5.
+  -> [Self-Intersection] Layer 13: no current-layer segment hits.
+  - advancing layer 14/25 (front faces: 119658, thickness: 0.000307639381)
+  -> [Self-Intersection] Iter 1: reduced local hi for 164 vertices; next active rays = 164.
+  -> [Self-Intersection] Iter 2: reduced local hi for 10 vertices; next active rays = 10.
+  -> [Self-Intersection] Layer 14: no current-layer segment hits.
+  - advancing layer 15/25 (front faces: 119658, thickness: 0.000353785288)
+  -> [Self-Intersection] Iter 1: reduced local hi for 870 vertices; next active rays = 870.
+  -> [Self-Intersection] Iter 2: reduced local hi for 20 vertices; next active rays = 20.
+  -> [Self-Intersection] Layer 15: no current-layer segment hits.
+  - advancing layer 16/25 (front faces: 119658, thickness: 0.000406853081)
+  -> [Self-Intersection] Iter 1: reduced local hi for 1423 vertices; next active rays = 1423.
+  -> [Self-Intersection] Iter 2: reduced local hi for 156 vertices; next active rays = 156.
+  -> [Self-Intersection] Iter 3: reduced local hi for 2 vertices; next active rays = 2.
+  -> [Self-Intersection] Layer 16: no current-layer segment hits.
+  - advancing layer 17/25 (front faces: 119658, thickness: 0.000467881044)
+  -> [Self-Intersection] Iter 1: reduced local hi for 2291 vertices; next active rays = 2291.
+  -> [Self-Intersection] Iter 2: reduced local hi for 73 vertices; next active rays = 73.
+  -> [Self-Intersection] Iter 3: reduced local hi for 2 vertices; next active rays = 2.
+  -> [Self-Intersection] Layer 17: no current-layer segment hits.
+  - advancing layer 18/25 (front faces: 119658, thickness: 0.0005380632)
+  -> [Self-Intersection] Iter 1: reduced local hi for 2186 vertices; next active rays = 2186.
+  -> [Self-Intersection] Iter 2: reduced local hi for 321 vertices; next active rays = 321.
+  -> [Self-Intersection] Iter 3: reduced local hi for 35 vertices; next active rays = 35.
+  -> [Self-Intersection] Iter 4: reduced local hi for 17 vertices; next active rays = 17.
+  -> [Self-Intersection] Max iterations reached; remaining hits are kept and advancing continues.
+  - advancing layer 19/25 (front faces: 119658, thickness: 0.00061877268)
+  -> [Self-Intersection] Iter 1: reduced local hi for 2457 vertices; next active rays = 2457.
+  -> [Self-Intersection] Iter 2: reduced local hi for 188 vertices; next active rays = 188.
+  -> [Self-Intersection] Iter 3: reduced local hi for 1 vertices; next active rays = 1.
+  -> [Self-Intersection] Layer 19: no current-layer segment hits.
+  - advancing layer 20/25 (front faces: 119658, thickness: 0.000711588582)
+  -> [Self-Intersection] Iter 1: reduced local hi for 2575 vertices; next active rays = 2575.
+  -> [Self-Intersection] Iter 2: reduced local hi for 308 vertices; next active rays = 308.
+  -> [Self-Intersection] Iter 3: reduced local hi for 54 vertices; next active rays = 54.
+  -> [Self-Intersection] Iter 4: reduced local hi for 13 vertices; next active rays = 13.
+  -> [Self-Intersection] Max iterations reached; remaining hits are kept and advancing continues.
+  - advancing layer 21/25 (front faces: 119658, thickness: 0.00081832687)
+  -> [Self-Intersection] Iter 1: reduced local hi for 3115 vertices; next active rays = 3115.
+  -> [Self-Intersection] Iter 2: reduced local hi for 186 vertices; next active rays = 186.
+  -> [Self-Intersection] Iter 3: reduced local hi for 6 vertices; next active rays = 6.
+  -> [Self-Intersection] Layer 21: no current-layer segment hits.
+  - advancing layer 22/25 (front faces: 119658, thickness: 0.0009410759)
+  -> [Self-Intersection] Iter 1: reduced local hi for 3840 vertices; next active rays = 3840.
+  -> [Self-Intersection] Iter 2: reduced local hi for 300 vertices; next active rays = 300.
+  -> [Self-Intersection] Iter 3: reduced local hi for 28 vertices; next active rays = 28.
+  -> [Self-Intersection] Iter 4: reduced local hi for 5 vertices; next active rays = 5.
+  -> [Self-Intersection] Max iterations reached; remaining hits are kept and advancing continues.
+  - advancing layer 23/25 (front faces: 119658, thickness: 0.00108223729)
+  -> [Self-Intersection] Iter 1: reduced local hi for 3584 vertices; next active rays = 3584.
+  -> [Self-Intersection] Iter 2: reduced local hi for 349 vertices; next active rays = 349.
+  -> [Self-Intersection] Iter 3: reduced local hi for 27 vertices; next active rays = 27.
+  -> [Self-Intersection] Iter 4: reduced local hi for 2 vertices; next active rays = 2.
+  -> [Self-Intersection] Max iterations reached; remaining hits are kept and advancing continues.
+  - advancing layer 24/25 (front faces: 119658, thickness: 0.00124457288)
+  -> [Self-Intersection] Iter 1: reduced local hi for 3955 vertices; next active rays = 3955.
+  -> [Self-Intersection] Iter 2: reduced local hi for 361 vertices; next active rays = 361.
+  -> [Self-Intersection] Iter 3: reduced local hi for 47 vertices; next active rays = 47.
+  -> [Self-Intersection] Iter 4: reduced local hi for 19 vertices; next active rays = 19.
+  -> [Self-Intersection] Max iterations reached; remaining hits are kept and advancing continues.
+  - advancing layer 25/25 (front faces: 119658, thickness: 0.00143125881)
+  -> [Self-Intersection] Iter 1: reduced local hi for 4656 vertices; next active rays = 4656.
+  -> [Self-Intersection] Iter 2: reduced local hi for 583 vertices; next active rays = 583.
+  -> [Self-Intersection] Iter 3: reduced local hi for 54 vertices; next active rays = 54.
+  -> [Self-Intersection] Iter 4: reduced local hi for 4 vertices; next active rays = 4.
+  -> [Self-Intersection] Max iterations reached; remaining hits are kept and advancing continues.
+--- Generation finished: 1555606 points, 2991450 prisms, time 3927.16s ---
+
+--- Saving generated prism mesh to e:\ProjectCode\codePY\mesh_model_train\3d\finalvtk\normal_advancing_prism_mesh.vtk ---
+  - Saved: 1555606 points, 2991450 WEDGE cells
+--- Saving outer surface to e:\ProjectCode\codePY\mesh_model_train\3d\finalvtk\normal_advancing_prism_mesh_outer_surface.vtk ---
+  - Saved outer surface: 119658 triangles
+
+--- Calculating mesh quality (Orthogonal Quality & Skewness) ---
+  [Orthogonal Quality] (1 best, 0 worst)
+    - Min: 0.0000
+    - Max: 1.0000
+    - Avg: 0.9689
+  [Equiangle Skewness] (0 best, 1 worst)
+    - Min: 0.0009
+    - Max: 1.0000
+    - Avg: 0.2275
+  *(Angular Quality is approximately 1 - Skewness; current average is 0.7725)*
+  - Quality evaluation time: 35.07 s
+  - Saved quality arrays.

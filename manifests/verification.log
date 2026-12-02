@@ -1,0 +1,100 @@
+Inline source copies verified: 329
+Archive 1/81 verified: core-001.zip
+Archive 2/81 verified: core-002.zip
+Archive 3/81 verified: core-003.zip
+Archive 4/81 verified: core-004.zip
+Archive 5/81 verified: core-005.zip
+Archive 6/81 verified: core-006.zip
+Archive 7/81 verified: core-007.zip
+Archive 8/81 verified: core-008.zip
+Archive 9/81 verified: core-009.zip
+Archive 10/81 verified: core-010.zip
+Archive 11/81 verified: core-011.zip
+Archive 12/81 verified: core-012.zip
+Archive 13/81 verified: core-013.zip
+Archive 14/81 verified: core-014.zip
+Archive 15/81 verified: core-015.zip
+Archive 16/81 verified: core-016.zip
+Archive 17/81 verified: core-017.zip
+Archive 18/81 verified: core-018.zip
+Archive 19/81 verified: core-019.zip
+Archive 20/81 verified: core-020.zip
+Archive 21/81 verified: core-021.zip
+Archive 22/81 verified: core-022.zip
+Archive 23/81 verified: core-023.zip
+Archive 24/81 verified: core-024.zip
+Archive 25/81 verified: core-025.zip
+Archive 26/81 verified: core-026.zip
+Archive 27/81 verified: core-027.zip
+Archive 28/81 verified: core-028.zip
+Archive 29/81 verified: core-029.zip
+Archive 30/81 verified: core-030.zip
+Archive 31/81 verified: core-031.zip
+Archive 32/81 verified: core-032.zip
+Archive 33/81 verified: core-033.zip
+Archive 34/81 verified: core-034.zip
+Archive 35/81 verified: core-035.zip
+Archive 36/81 verified: core-036.zip
+Archive 37/81 verified: core-037.zip
+Archive 38/81 verified: core-038.zip
+Archive 39/81 verified: core-039.zip
+Archive 40/81 verified: optional_current-001.zip
+Archive 41/81 verified: optional_current-002.zip
+Archive 42/81 verified: optional_current-003.zip
+Archive 43/81 verified: optional_current-004.zip
+Archive 44/81 verified: optional_current-005.zip
+Archive 45/81 verified: optional_exploratory-001.zip
+Archive 46/81 verified: optional_exploratory-002.zip
+Archive 47/81 verified: optional_exploratory-003.zip
+Archive 48/81 verified: optional_exploratory-004.zip
+Archive 49/81 verified: optional_exploratory-005.zip
+Archive 50/81 verified: optional_exploratory-006.zip
+Archive 51/81 verified: optional_exploratory-007.zip
+Archive 52/81 verified: optional_exploratory-008.zip
+Archive 53/81 verified: optional_exploratory-009.zip
+Archive 54/81 verified: optional_exploratory-010.zip
+Archive 55/81 verified: optional_exploratory-011.zip
+Archive 56/81 verified: optional_exploratory-012.zip
+Archive 57/81 verified: optional_exploratory-013.zip
+Archive 58/81 verified: optional_exploratory-014.zip
+Archive 59/81 verified: optional_exploratory-015.zip
+Archive 60/81 verified: optional_exploratory-016.zip
+Archive 61/81 verified: optional_visualizations-001.zip
+Archive 62/81 verified: optional_visualizations-002.zip
+Archive 63/81 verified: optional_visualizations-003.zip
+Archive 64/81 verified: optional_visualizations-004.zip
+Archive 65/81 verified: optional_visualizations-005.zip
+Archive 66/81 verified: optional_visualizations-006.zip
+Archive 67/81 verified: optional_visualizations-007.zip
+Archive 68/81 verified: optional_visualizations-008.zip
+Archive 69/81 verified: optional_visualizations-009.zip
+Archive 70/81 verified: optional_visualizations-010.zip
+Archive 71/81 verified: optional_visualizations-011.zip
+Archive 72/81 verified: optional_visualizations-012.zip
+Archive 73/81 verified: optional_visualizations-013.zip
+Archive 74/81 verified: optional_visualizations-014.zip
+Archive 75/81 verified: optional_paper-001.zip
+Archive 76/81 verified: optional_paper-002.zip
+Archive 77/81 verified: optional_paper-003.zip
+Archive 78/81 verified: optional_paper-004.zip
+Archive 79/81 verified: optional_alm-001.zip
+Archive 80/81 verified: optional_exploratory-inputs.zip
+Archive 81/81 verified: optional_current-inputs.zip
+Objects 25/393 verified; 0.71 GiB streamed.
+Objects 50/393 verified; 1.79 GiB streamed.
+Objects 75/393 verified; 2.32 GiB streamed.
+Objects 100/393 verified; 3.18 GiB streamed.
+Objects 125/393 verified; 3.26 GiB streamed.
+Objects 150/393 verified; 3.88 GiB streamed.
+Objects 175/393 verified; 4.37 GiB streamed.
+Objects 200/393 verified; 5.23 GiB streamed.
+Objects 225/393 verified; 6.10 GiB streamed.
+Objects 250/393 verified; 7.33 GiB streamed.
+Objects 275/393 verified; 8.01 GiB streamed.
+Objects 300/393 verified; 8.67 GiB streamed.
+Objects 325/393 verified; 8.84 GiB streamed.
+Objects 350/393 verified; 8.92 GiB streamed.
+Objects 375/393 verified; 8.95 GiB streamed.
+Objects 393/393 verified; 8.97 GiB streamed.
+Bundle verified: 892 mapped files, 329 inline files, 393 objects, 81 ZIPs; 8.97 GiB streamed; 69 Python files compile.
+No archive contents were extracted and no .pyc files were created.

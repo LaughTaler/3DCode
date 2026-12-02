@@ -1,0 +1,14 @@
+{
+  "newinput_expected_files": 586,
+  "newinput_manifest_files": 586,
+  "exact_coverage": true,
+  "archived_configs": 36,
+  "referenced_inputs": [
+    "20.vtk",
+    "e10.vtk",
+    "e24.vtk",
+    "latest_r.vtk",
+    "pl001_xit.vtk"
+  ],
+  "all_referenced_inputs_selected": true
+}

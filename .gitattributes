@@ -1,0 +1,3 @@
+# Preserve the exact bytes of archived source/config/log/table copies across OSes.
+# In particular, do not let core.autocrlf invalidate manifest SHA256 checks.
+* -text

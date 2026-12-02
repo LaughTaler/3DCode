@@ -1,0 +1,60 @@
+PS E:\ProjectCode\codePY\mesh_model_train\3d> & E:\tools\miniConda\envs\pytorch_cuda12_41\python.exe e:/ProjectCode/codePY/mesh_model_train/3d/finalvtk/generate_normals_advancing_layer.py
+Reading input: E:/ProjectCode/codePY/mesh_model_train/3d/finalvtk/plane002_cf_rmbox.pls.vtk
+Input vertices: 42619
+Input triangles: 85234
+Bounding-box normalization:
+  bbox_min: [0.0, -1773.738037109375, -152.14813232421875]
+  bbox_max: [1772.1719970703125, 1773.743408203125, 415.54400634765625]
+  center:   [886.0859985351562, 0.002685546875, 131.69793701171875]
+  scale:    4005.93217071
+Saved normalization metadata: e:\ProjectCode\codePY\mesh_model_train\3d\finalvtk\normal_advancing_scale.json
+Computing area-weighted vertex normals...
+Smoothing vertex normals: iterations=3
+  finished smoothing pass 1
+  finished smoothing pass 2
+  finished smoothing pass 3
+--- Generating prism mesh with normal advancing-front method ---
+  - advancing layer 1/25 (front faces: 85234, thickness: 5e-05)
+  - advancing layer 2/25 (front faces: 85234, thickness: 5.75e-05)
+  - advancing layer 3/25 (front faces: 85234, thickness: 6.6125e-05)
+  - advancing layer 4/25 (front faces: 85234, thickness: 7.604375e-05)
+  - advancing layer 5/25 (front faces: 85234, thickness: 8.74503125e-05)
+  - advancing layer 6/25 (front faces: 85234, thickness: 0.000100567859)
+  - advancing layer 7/25 (front faces: 85234, thickness: 0.000115653038)
+  - advancing layer 8/25 (front faces: 85234, thickness: 0.000133000994)
+  - advancing layer 9/25 (front faces: 85234, thickness: 0.000152951143)
+  - advancing layer 10/25 (front faces: 85234, thickness: 0.000175893815)
+  - advancing layer 11/25 (front faces: 85234, thickness: 0.000202277887)
+  - advancing layer 12/25 (front faces: 85234, thickness: 0.00023261957)
+  - advancing layer 13/25 (front faces: 85234, thickness: 0.000267512505)
+  - advancing layer 14/25 (front faces: 85234, thickness: 0.000307639381)
+  - advancing layer 15/25 (front faces: 85234, thickness: 0.000353785288)
+  - advancing layer 16/25 (front faces: 85234, thickness: 0.000406853081)
+  - advancing layer 17/25 (front faces: 85234, thickness: 0.000467881044)
+  - advancing layer 18/25 (front faces: 85234, thickness: 0.0005380632)
+  - advancing layer 19/25 (front faces: 85234, thickness: 0.00061877268)
+  - advancing layer 20/25 (front faces: 85234, thickness: 0.000711588582)
+  - advancing layer 21/25 (front faces: 85234, thickness: 0.00081832687)
+  - advancing layer 22/25 (front faces: 85234, thickness: 0.0009410759)
+  - advancing layer 23/25 (front faces: 85234, thickness: 0.00108223729)
+  - advancing layer 24/25 (front faces: 85234, thickness: 0.00124457288)
+  - advancing layer 25/25 (front faces: 85234, thickness: 0.00143125881)
+--- Generation finished: 1108094 points, 2130850 prisms, time 712.17s ---
+
+--- Saving generated prism mesh to e:\ProjectCode\codePY\mesh_model_train\3d\finalvtk\normal_advancing_prism_mesh.vtk ---
+  - Saved: 1108094 points, 2130850 WEDGE cells
+--- Saving outer surface to e:\ProjectCode\codePY\mesh_model_train\3d\finalvtk\normal_advancing_prism_mesh_outer_surface.vtk ---
+  - Saved outer surface: 85234 triangles
+
+--- Calculating mesh quality (Orthogonal Quality & Skewness) ---
+  [Orthogonal Quality] (1 best, 0 worst)
+    - Min: 0.0000
+    - Max: 1.0000
+    - Avg: 0.9682
+  [Equiangle Skewness] (0 best, 1 worst)
+    - Min: 0.0006
+    - Max: 1.0000
+    - Avg: 0.2543
+  *(Angular Quality is approximately 1 - Skewness; current average is 0.7457)*
+  - Quality evaluation time: 20.48 s
+  - Saved quality arrays.

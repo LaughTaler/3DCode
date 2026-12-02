@@ -1,0 +1,9 @@
+{
+  "center": [
+    886.0859985351562,
+    0.002685546875,
+    131.69793701171875
+  ],
+  "scale": 4005.9321707121417,
+  "restore_formula": "original = normalized * scale + center"
+}

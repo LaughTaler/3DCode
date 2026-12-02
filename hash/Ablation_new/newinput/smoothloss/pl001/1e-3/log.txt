@@ -1,0 +1,195 @@
+PS E:\ProjectCode\codePY\mesh_model_train\3d> & E:\tools\miniConda\envs\pytorch_cuda12_41\python.exe e:/ProjectCode/codePY/mesh_model_train/3d/generate_mesh_3d.py
+
+[Mode] 当前运行模式: GPU 加速 (NVIDIA GeForce RTX 3050 Ti Laptop GPU)
+Using device: cuda:0
+[System] 模式: HashGrid (Instant NGP)
+此次使用参数为HASH_RES=512
+--- 正在加载预训练模型和几何数据 ---
+  - 从 'hash/geometry_data_3d.npz' 加载几何数据成功。
+  - [Init] 初始化 SmoothHashPINN...
+  - 从 'hash/pinn_model_3d.pth' 加载模型权重成功。
+--- 使用带动态层数控制和相交检测的推进前沿法生成网格 ---
+  - [Init] Current-layer self-intersection hi shrink is enabled.
+  - 推进第 1/25 层... (前沿面数: 119658)
+  -> [Self-Intersection] Layer 1: no current-layer segment hits.
+  - 推进第 2/25 层... (前沿面数: 119658)
+  -> [Self-Intersection] Layer 2: no current-layer segment hits.
+  - 推进第 3/25 层... (前沿面数: 119658)
+  -> [Self-Intersection] Layer 3: no current-layer segment hits.
+  - 推进第 4/25 层... (前沿面数: 119658)
+  -> [Self-Intersection] Layer 4: no current-layer segment hits.
+  - 推进第 5/25 层... (前沿面数: 119658)
+  -> [Self-Intersection] Layer 5: no current-layer segment hits.
+  - 推进第 6/25 层... (前沿面数: 119658)
+  -> [Self-Intersection] Layer 6: no current-layer segment hits.
+  - 推进第 7/25 层... (前沿面数: 119658)
+  -> [Self-Intersection] Layer 7: no current-layer segment hits.
+  - 推进第 8/25 层... (前沿面数: 119658)
+  -> [Self-Intersection] Layer 8: no current-layer segment hits.
+  - 推进第 9/25 层... (前沿面数: 119658)
+  -> [Self-Intersection] Iter 1: reduced local hi for 6 vertices; next active rays = 6.
+  -> [Self-Intersection] Layer 9: no current-layer segment hits.
+  - 推进第 10/25 层... (前沿面数: 119658)
+  -> [Self-Intersection] Iter 1: reduced local hi for 28 vertices; next active rays = 28.
+  -> [Self-Intersection] Iter 2: reduced local hi for 2 vertices; next active rays = 2.
+  -> [Self-Intersection] Layer 10: no current-layer segment hits.
+  - 推进第 11/25 层... (前沿面数: 119658)
+  -> [Self-Intersection] Iter 1: reduced local hi for 77 vertices; next active rays = 77.
+  -> [Self-Intersection] Iter 2: reduced local hi for 5 vertices; next active rays = 5.
+  -> [Self-Intersection] Layer 11: no current-layer segment hits.
+  - 推进第 12/25 层... (前沿面数: 119658)
+  -> [Self-Intersection] Iter 1: reduced local hi for 155 vertices; next active rays = 155.
+  -> [Self-Intersection] Iter 2: reduced local hi for 25 vertices; next active rays = 25.
+  -> [Self-Intersection] Iter 3: reduced local hi for 4 vertices; next active rays = 4.
+  -> [Self-Intersection] Layer 12: no current-layer segment hits.
+  - 推进第 13/25 层... (前沿面数: 119658)
+  -> [Self-Intersection] Iter 1: reduced local hi for 186 vertices; next active rays = 186.
+  -> [Self-Intersection] Iter 2: reduced local hi for 23 vertices; next active rays = 23.
+  -> [Self-Intersection] Iter 3: reduced local hi for 1 vertices; next active rays = 1.
+  -> [Self-Intersection] Layer 13: no current-layer segment hits.
+  - 推进第 14/25 层... (前沿面数: 119658)
+  -> [Self-Intersection] Iter 1: reduced local hi for 302 vertices; next active rays = 302.
+  -> [Self-Intersection] Iter 2: reduced local hi for 44 vertices; next active rays = 44.
+  -> [Self-Intersection] Iter 3: reduced local hi for 2 vertices; next active rays = 2.
+  -> [Self-Intersection] Layer 14: no current-layer segment hits.
+  - 推进第 15/25 层... (前沿面数: 119658)
+  -> [Self-Intersection] Iter 1: reduced local hi for 679 vertices; next active rays = 679.
+  -> [Self-Intersection] Iter 2: reduced local hi for 68 vertices; next active rays = 68.
+  -> [Self-Intersection] Iter 3: reduced local hi for 10 vertices; next active rays = 10.
+  -> [Self-Intersection] Iter 4: reduced local hi for 3 vertices; next active rays = 3.
+  -> [Self-Intersection] Iter 5: reduced local hi for 1 vertices; next active rays = 1.
+  -> [Self-Intersection] Layer 15: no current-layer segment hits.
+  - 推进第 16/25 层... (前沿面数: 119658)
+  -> [Self-Intersection] Iter 1: reduced local hi for 1641 vertices; next active rays = 1641.
+  -> [Self-Intersection] Iter 2: reduced local hi for 176 vertices; next active rays = 176.
+  -> [Self-Intersection] Iter 3: reduced local hi for 14 vertices; next active rays = 14.
+  -> [Self-Intersection] Iter 4: reduced local hi for 3 vertices; next active rays = 3.
+  -> [Self-Intersection] Iter 5: reduced local hi for 2 vertices; next active rays = 2.
+  -> [Self-Intersection] Iter 6: reduced local hi for 2 vertices; next active rays = 2.
+  -> [Self-Intersection] Iter 7: reduced local hi for 1 vertices; next active rays = 1.
+  -> [Self-Intersection] Layer 16: no current-layer segment hits.
+  - 推进第 17/25 层... (前沿面数: 119658)
+  -> [Self-Intersection] Iter 1: reduced local hi for 3288 vertices; next active rays = 3288.
+  -> [Self-Intersection] Iter 2: reduced local hi for 432 vertices; next active rays = 432.
+  -> [Self-Intersection] Iter 3: reduced local hi for 26 vertices; next active rays = 26.
+  -> [Self-Intersection] Iter 4: reduced local hi for 1 vertices; next active rays = 1.
+  -> [Self-Intersection] Layer 17: no current-layer segment hits.
+  - 推进第 18/25 层... (前沿面数: 119658)
+  -> [Self-Intersection] Iter 1: reduced local hi for 3904 vertices; next active rays = 3904.
+  -> [Self-Intersection] Iter 2: reduced local hi for 844 vertices; next active rays = 844.
+  -> [Self-Intersection] Iter 3: reduced local hi for 181 vertices; next active rays = 181.
+  -> [Self-Intersection] Iter 4: reduced local hi for 52 vertices; next active rays = 52.
+  -> [Self-Intersection] Iter 5: reduced local hi for 23 vertices; next active rays = 23.
+  -> [Self-Intersection] Iter 6: reduced local hi for 7 vertices; next active rays = 7.
+  -> [Self-Intersection] Iter 7: reduced local hi for 3 vertices; next active rays = 3.
+  -> [Self-Intersection] Iter 8: reduced local hi for 1 vertices; next active rays = 1.
+  -> [Self-Intersection] Layer 18: no current-layer segment hits.
+  - 推进第 19/25 层... (前沿面数: 119658)
+  -> [Self-Intersection] Iter 1: reduced local hi for 6020 vertices; next active rays = 6020.
+  -> [Self-Intersection] Iter 2: reduced local hi for 1307 vertices; next active rays = 1307.
+  -> [Self-Intersection] Iter 3: reduced local hi for 257 vertices; next active rays = 257.
+  -> [Self-Intersection] Iter 4: reduced local hi for 123 vertices; next active rays = 123.
+  -> [Self-Intersection] Iter 5: reduced local hi for 71 vertices; next active rays = 71.
+  -> [Self-Intersection] Iter 6: reduced local hi for 50 vertices; next active rays = 50.
+  -> [Self-Intersection] Iter 7: reduced local hi for 18 vertices; next active rays = 18.
+  -> [Self-Intersection] Iter 8: reduced local hi for 11 vertices; next active rays = 11.
+  -> [Self-Intersection] Iter 9: reduced local hi for 4 vertices; next active rays = 4.
+  -> [Self-Intersection] Layer 19: no current-layer segment hits.
+  - 推进第 20/25 层... (前沿面数: 119658)
+  -> [Self-Intersection] Iter 1: reduced local hi for 6520 vertices; next active rays = 6520.
+  -> [Self-Intersection] Iter 2: reduced local hi for 1795 vertices; next active rays = 1795.
+  -> [Self-Intersection] Iter 3: reduced local hi for 370 vertices; next active rays = 370.
+  -> [Self-Intersection] Iter 4: reduced local hi for 117 vertices; next active rays = 117.
+  -> [Self-Intersection] Iter 5: reduced local hi for 62 vertices; next active rays = 62.
+  -> [Self-Intersection] Iter 6: reduced local hi for 37 vertices; next active rays = 37.
+  -> [Self-Intersection] Iter 7: reduced local hi for 23 vertices; next active rays = 23.
+  -> [Self-Intersection] Iter 8: reduced local hi for 14 vertices; next active rays = 14.
+  -> [Self-Intersection] Iter 9: reduced local hi for 6 vertices; next active rays = 6.
+  -> [Self-Intersection] Iter 10: reduced local hi for 1 vertices; next active rays = 1.
+  -> [Self-Intersection] Layer 20: no current-layer segment hits.
+  - 推进第 21/25 层... (前沿面数: 119658)
+  -> [Self-Intersection] Iter 1: reduced local hi for 8210 vertices; next active rays = 8210.
+  -> [Self-Intersection] Iter 2: reduced local hi for 1999 vertices; next active rays = 1999.
+  -> [Self-Intersection] Iter 3: reduced local hi for 426 vertices; next active rays = 426.
+  -> [Self-Intersection] Iter 4: reduced local hi for 142 vertices; next active rays = 142.
+  -> [Self-Intersection] Iter 5: reduced local hi for 78 vertices; next active rays = 78.
+  -> [Self-Intersection] Iter 6: reduced local hi for 18 vertices; next active rays = 18.
+  -> [Self-Intersection] Iter 7: reduced local hi for 5 vertices; next active rays = 5.
+  -> [Self-Intersection] Iter 8: reduced local hi for 5 vertices; next active rays = 5.
+  -> [Self-Intersection] Iter 9: reduced local hi for 2 vertices; next active rays = 2.
+  -> [Self-Intersection] Iter 10: reduced local hi for 1 vertices; next active rays = 1.
+  -> [Self-Intersection] Layer 21: no current-layer segment hits.
+  - 推进第 22/25 层... (前沿面数: 119658)
+  -> [Self-Intersection] Iter 1: reduced local hi for 8826 vertices; next active rays = 8826.
+  -> [Self-Intersection] Iter 2: reduced local hi for 2480 vertices; next active rays = 2480.
+  -> [Self-Intersection] Iter 3: reduced local hi for 614 vertices; next active rays = 614.
+  -> [Self-Intersection] Iter 4: reduced local hi for 229 vertices; next active rays = 229.
+  -> [Self-Intersection] Iter 5: reduced local hi for 104 vertices; next active rays = 104.
+  -> [Self-Intersection] Iter 6: reduced local hi for 50 vertices; next active rays = 50.
+  -> [Self-Intersection] Iter 7: reduced local hi for 22 vertices; next active rays = 22.
+  -> [Self-Intersection] Iter 8: reduced local hi for 11 vertices; next active rays = 11.
+  -> [Self-Intersection] Iter 9: reduced local hi for 4 vertices; next active rays = 4.
+  -> [Self-Intersection] Iter 10: reduced local hi for 4 vertices; next active rays = 4.
+  -> [Self-Intersection] Iter 11: reduced local hi for 3 vertices; next active rays = 3.
+  -> [Self-Intersection] Iter 12: reduced local hi for 2 vertices; next active rays = 2.
+  -> [Self-Intersection] Layer 22: no current-layer segment hits.
+  - 推进第 23/25 层... (前沿面数: 119658)
+  -> [Self-Intersection] Iter 1: reduced local hi for 10200 vertices; next active rays = 10200.
+  -> [Self-Intersection] Iter 2: reduced local hi for 2992 vertices; next active rays = 2992.
+  -> [Self-Intersection] Iter 3: reduced local hi for 680 vertices; next active rays = 680.
+  -> [Self-Intersection] Iter 4: reduced local hi for 172 vertices; next active rays = 172.
+  -> [Self-Intersection] Iter 5: reduced local hi for 63 vertices; next active rays = 63.
+  -> [Self-Intersection] Iter 6: reduced local hi for 28 vertices; next active rays = 28.
+  -> [Self-Intersection] Iter 7: reduced local hi for 11 vertices; next active rays = 11.
+  -> [Self-Intersection] Iter 8: reduced local hi for 5 vertices; next active rays = 5.
+  -> [Self-Intersection] Layer 23: no current-layer segment hits.
+  - 推进第 24/25 层... (前沿面数: 119658)
+  -> [Self-Intersection] Iter 1: reduced local hi for 10430 vertices; next active rays = 10430.
+  -> [Self-Intersection] Iter 2: reduced local hi for 3517 vertices; next active rays = 3517.
+  -> [Self-Intersection] Iter 3: reduced local hi for 912 vertices; next active rays = 912.
+  -> [Self-Intersection] Iter 4: reduced local hi for 279 vertices; next active rays = 279.
+  -> [Self-Intersection] Iter 5: reduced local hi for 116 vertices; next active rays = 116.
+  -> [Self-Intersection] Iter 6: reduced local hi for 53 vertices; next active rays = 53.
+  -> [Self-Intersection] Iter 7: reduced local hi for 22 vertices; next active rays = 22.
+  -> [Self-Intersection] Iter 8: reduced local hi for 12 vertices; next active rays = 12.
+  -> [Self-Intersection] Iter 9: reduced local hi for 5 vertices; next active rays = 5.
+  -> [Self-Intersection] Iter 10: reduced local hi for 4 vertices; next active rays = 4.
+  -> [Self-Intersection] Iter 11: reduced local hi for 4 vertices; next active rays = 4.
+  -> [Self-Intersection] Iter 12: reduced local hi for 4 vertices; next active rays = 4.
+  -> [Self-Intersection] Layer 24: no current-layer segment hits.
+  - 推进第 25/25 层... (前沿面数: 119658)
+  -> [Self-Intersection] Iter 1: reduced local hi for 11999 vertices; next active rays = 11999.
+  -> [Self-Intersection] Iter 2: reduced local hi for 4277 vertices; next active rays = 4277.
+  -> [Self-Intersection] Iter 3: reduced local hi for 1312 vertices; next active rays = 1312.
+  -> [Self-Intersection] Iter 4: reduced local hi for 459 vertices; next active rays = 459.
+  -> [Self-Intersection] Iter 5: reduced local hi for 156 vertices; next active rays = 156.
+  -> [Self-Intersection] Iter 6: reduced local hi for 78 vertices; next active rays = 78.
+  -> [Self-Intersection] Iter 7: reduced local hi for 48 vertices; next active rays = 48.
+  -> [Self-Intersection] Iter 8: reduced local hi for 22 vertices; next active rays = 22.
+  -> [Self-Intersection] Iter 9: reduced local hi for 12 vertices; next active rays = 12.
+  -> [Self-Intersection] Iter 10: reduced local hi for 6 vertices; next active rays = 6.
+  -> [Self-Intersection] Iter 11: reduced local hi for 2 vertices; next active rays = 2.
+  -> [Self-Intersection] Layer 25: no current-layer segment hits.
+
+--- 正在将生成的网格及向量场保存到 hash/pinn_prism_mesh_3d.vtk ---
+  - 保存成功！网格包含 1555606 个点和 2991450 个单元 (包含物面和流体域)。
+
+--- 正在提取并保存最外层边界层表面 ---
+--- 正在保存最外层表面至 old/pinn_prism_mesh_3d_outer_surface.vtk ---
+  - 表面保存成功！包含 119658 个三角面片。
+  - 最外层表面已保存至: old/pinn_prism_mesh_3d_outer_surface.vtk
+
+--- Calculating mesh quality (Orthogonal Quality & Skewness) ---
+  [Orthogonal Quality] (1 best, 0 worst)
+    - Min: 0.0000
+    - Max: 1.0000
+    - Avg: 0.9342
+  [Equiangle Skewness] (0 best, 1 worst)
+    - Min: 0.0000
+    - Max: 1.0000
+    - Avg: 0.2571
+  *(Angular Quality is approximately 1 - Skewness; current average is 0.7429)*
+  - Quality evaluation time: 28.63 s
+  - 质量数据已成功保存为 .npy 文件！
+
+成功! 网格生成完毕，已保存到: 'old/pinn_prism_mesh_3d.vtk'

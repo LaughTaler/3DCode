@@ -1,0 +1,1095 @@
+diff --git a/config.py b/config.py
+index a4fe5f3..ad06120 100644
+--- a/config.py
++++ b/config.py
+@@ -26,7 +26,10 @@ class General:
+ # ==============================================================================
+ class Files:
+     # Input for training
+-    INPUT_VTK = "latest_r.vtk"
++    # INPUT_VTK = "latest_r.vtk"
++    # INPUT_VTK = "pl001_xit.vtk"
++    # INPUT_VTK = "e24.vtk"
++    INPUT_VTK = "pl002_single_clovis.vtk"
+     #INPUT_VTK = "bunny.o.vtk"
+     # Shared outputs/inputs
+     MODEL_SAVE = "old/pinn_model_3d.pth"
+@@ -52,7 +55,7 @@ class PINN:
+     # "MLP": 使用原来的多层感知机 (Baseline)
+     # "HashGrid": 使用 Instant NGP 风格的多分辨率哈希编码 (New Method)
+     MODEL_TYPE = "HashGrid"  # <--- 修改这里来切换模型 "MLP" 或 "HashGrid"
+-    #MODEL_TYPE = "MLP"
++    # MODEL_TYPE = "MLP"
+     # --- 1. 原有的 MLP 配置 (MODEL_TYPE="MLP" 时使用) ---
+     # Network architecture: Input(x,y,z,d), Output(correction_vx, correction_vy, correction_vz)
+     NETWORK_LAYERS = [4, 256, 512, 512, 256, 128, 128, 64, 32, 3]
+@@ -62,7 +65,8 @@ class PINN:
+     # --- 2. [新增] HashGrid 配置 (MODEL_TYPE="HashGrid" 时使用) ---
+     HASH_NUM_LEVELS = 16       # 哈希网格层级数 (论文建议 16)
+     HASH_BASE_RES = 16         # 最粗层分辨率
+-    HASH_MAX_RES = 2048        # 最细层分辨率 (根据场景复杂度可调整)
++    #HASH_MAX_RES = 2048        # 最细层分辨率 (根据场景复杂度可调整)
++    HASH_MAX_RES = 512
+     HASH_LOG2_SIZE = 19        # 哈希表大小 2^19 (约50万条目，显存占用小)
+     HASH_FEATURES = 2          # 每层特征维度 (通常为 2)
+     
+@@ -71,7 +75,14 @@ class PINN:
+     # The formula is: u_hat = normal + f(d) * network_output
+     F_D_FACTOR = 1.0
+     K_NEIGHBORS = 20
+-    EXP_DECAY_RATE = 20.0
++    
++    # EXP_DECAY_RATE = 25
++    # HYBRID = 0.05
++    # EXP_DECAY_RATE = 20.0
++    # HYBRID = 0.1
++    # EXP_DECAY_RATE = 50.0
++    # HYBRID = 0.05
++    EXP_DECAY_RATE = 45.0
+     HYBRID = 0.1
+ 
+ # ==============================================================================
+@@ -83,18 +94,21 @@ class Training:
+     
+     # [新增] HashGrid 模式下的专用学习率
+     # 哈希嵌入层参数通常稀疏更新，需要较大的学习率 (e.g. 1e-2)
+-    LR_HASH_EMBEDDING = 1e-2  
++    LR_HASH_EMBEDDING = 3e-3  
+     # 后接的 Tiny MLP 需要较小的学习率
+     LR_HASH_NET = 1e-3        
+     
+     # 迭代次数
+     #EPOCHS = 50000
+     EPOCHS = 93750
++    #EPOCHS = 106250
+     
+     # Data sampling
+-    NUM_DOMAIN_POINTS = 5000
++    NUM_DOMAIN_POINTS = 10000
+     NUM_OUTTER_BOUNDARY_POINTS = 500
+-    NUM_INNTER_BOUNDARY_POINTS = 5000
++    NUM_INNTER_BOUNDARY_POINTS = 10000
++
++    USE_TETGEN_DOMAIN_POINTS = False
+     
+     # Loss weighting
+     LAMBDA_BC = 1 
+@@ -103,27 +117,49 @@ class Training:
+     OUTER_CUBE_HALF_SIDE = 10
+     
+     # 外层立方体边界损失的权重
+-    LAMBDA_BC_OUTER = 0.001 
++    LAMBDA_BC_OUTER = 0.001
++    # LAMBDA_BC_OUTER = 1
++
+     # 内层物面边界损失的权重
+     LAMBDA_BC_INNER = 1
+     LAMBDA_BC_INNER_MAG = 1.0
+     
+     # [新增] 域内 PDE (物理) 损失权重
+     # 对于 HashGrid 方法，必须加上物理约束防止网格震荡
+-    LAMBDA_PDE = 0.1 
++    #LAMBDA_PDE = 0.1 
+     # [新增] 平滑项权重 (论文建议增加平滑先验)
+     # 这个值通常比较小，例如 1e-4 到 1e-3，防止过度平滑丢失细节
+-
+-    LAMBDA_SMOOTH = 0
++    
+     #ablation3
+ 
++    #LAMBDA_SMOOTH = 0.2
+     # LAMBDA_SMOOTH = 0
++    #LAMBDA_SMOOTH = 0.001  #initial
++    LAMBDA_SMOOTH = 0.05
++    # LAMBDA_SMOOTH = 0.1
+ 
+ # ==============================================================================
+ #  Mesh Generation-Specific Parameters
+ # ==============================================================================
+ class MeshGeneration:
+-    NUM_LAYERS = 20
++    NUM_LAYERS = 25
++    #FIRST_LAYER_THICKNESS = 0.00001
+     FIRST_LAYER_THICKNESS = 0.00005
+     #FIRST_LAYER_THICKNESS = 0.005
+-    GROWTH_RATE = 1.2
++    #GROWTH_RATE = 1.2
++    GROWTH_RATE = 1.15
++
++    # Optional local hi correction during generation. All are disabled by default.
++    ENABLE_COLLISION_HI_SHRINK = False
++    ENABLE_HI_SHRINK_NORMAL_SMOOTHING = False
++    HI_SMOOTHING_CAN_CHANGE_HI = False
++
++    # Parameters used only when the switches above are enabled.
++    HI_SHRINK_MAX_ITERATIONS = 15
++    HI_SHRINK_SAFETY_FACTOR = 0.85
++    HI_SHRINK_MIN_RATIO = 0.05
++    HI_SMOOTHING_ITERS = 1
++    HI_SMOOTHING_FACTOR = 0.20
++    HI_SHRINK_RAY_BATCH_SIZE = 512
++    HI_SHRINK_USE_ACTIVE_SET = True
++    HI_SHRINK_DEBUG_CSV = "hash/hi_shrink_debug.csv"
+diff --git a/drawloss.py b/drawloss.py
+index 43a7fbf..f37ef45 100644
+--- a/drawloss.py
++++ b/drawloss.py
+@@ -37,6 +37,7 @@ def plot_loss_convergence_clean(
+     line_styles = ['-', '--', '-.', ':']
+ 
+     max_epoch = df[epoch_col].max()
++    log_epsilon = 1e-12
+ 
+     for i, (col_name, display_label) in enumerate(loss_columns_dict.items()):
+         color = colors[i % len(colors)]
+@@ -45,7 +46,8 @@ def plot_loss_convergence_clean(
+         # ==========================================
+         # [新增] 极端值处理逻辑
+         # ==========================================
+-        plot_data = df[col_name].copy()
++        original_data = df[col_name].copy()
++        plot_data = original_data.copy()
+         
+         if spike_threshold is not None:
+             # 将大于阈值的极端值替换为 NaN
+@@ -55,14 +57,23 @@ def plot_loss_convergence_clean(
+             
+             # 可选：线性插值填补那个被挖掉的洞，让曲线保持连续
+             plot_data = plot_data.interpolate(method='linear')
++
++        if use_log_scale:
++            # Old plotting behavior for rollback:
++            # plot_data = plot_data
++            # Keep the original CSV unchanged. This only prevents log-scale
++            # plots from dropping zero/negative values caused by round-off.
++            plot_data = plot_data.mask(plot_data <= 0, log_epsilon)
+         
+         # 寻找最后一个非 NaN 的有效值进行标注
+         valid_data = plot_data.dropna()
+         if len(valid_data) == 0:
+             continue
+             
+-        last_x = df[epoch_col].iloc[valid_data.index[-1]]
++        last_idx = valid_data.index[-1]
++        last_x = df[epoch_col].iloc[last_idx]
+         last_y = valid_data.iloc[-1]
++        original_last_y = original_data.iloc[last_idx]
+ 
+         # 绘制主曲线
+         ax.plot(
+@@ -77,7 +88,12 @@ def plot_loss_convergence_clean(
+ 
+         # 标注收敛点
+         ax.scatter(last_x, last_y, color=color, s=40, zorder=5)
+-        text_label = f"{last_y:.4g}"
++        # Old label behavior for rollback:
++        # text_label = f"{last_y:.4g}"
++        if original_last_y <= 0:
++            text_label = f"~0 ({original_last_y:.1e})"
++        else:
++            text_label = f"{original_last_y:.4g}"
+         ax.annotate(
+             text_label, 
+             xy=(last_x, last_y),           
+@@ -132,13 +148,15 @@ if __name__ == "__main__":
+ 
+     loss_mapping = {
+         "Total_Loss": "Total Loss",
+-        # "BC_Outer_Loss":"BC_Outer Loss",
+-        # "BC_Inner_Loss":"BC_Inner Loss",
+-        # "Smooth_Loss": "Smooth Loss"
++        "BC_Outer_Loss":"BC_Outer Loss",
++        "BC_Inner_Loss":"BC_Inner Loss",
++        "Smooth_Loss": "Smooth Loss"
+     }
+     # 取消注释即可运行 (你需要先准备好对应的 CSV 文件)
+ 
+-    csv_path = "E:/ProjectCode/codePY/mesh_model_train/3d/hash/Ablation/pdeloss/rabbit/75000/0/loss_log.csv"
++    csv_path = "E:/ProjectCode/codePY/mesh_model_train/3d/hash/loss_log.csv"
++    #csv_path = "E:/ProjectCode/codePY/mesh_model_train/3d/old/loss_log.csv"
++    #csv_path = "E:/ProjectCode/codePY/mesh_model_train/3d/hash/Ablation_new/newinput/smoothloss/pl002/0/loss_log.csv"
+     output_path = csv_path.replace("loss_log.csv", "fig_ablation_loss_all.pdf")
+ 
+     plot_loss_convergence_clean(
+@@ -147,7 +165,7 @@ if __name__ == "__main__":
+         loss_columns_dict=loss_mapping,
+         output_path = output_path, # 保存为 PDF 格式对 LaTeX 排版最好
+         title="Convergence Analysis of Different Boundary Losses",
+-        use_log_scale=False,
++        use_log_scale=True,
+         #spike_threshold=0,
+         #y_max_limit=10.0
+     )
+diff --git a/generate_mesh_3d.py b/generate_mesh_3d.py
+index 5b55bd0..1ffc7b8 100644
+--- a/generate_mesh_3d.py
++++ b/generate_mesh_3d.py
+@@ -1,11 +1,14 @@
+ # generate_mesh_3d.py
+-import numpy as np
+-import vtk
+-from vtkmodules.util.numpy_support import numpy_to_vtk
+-import torch
+-import trimesh
+-import trimesh.collision
+-import meshio
++import numpy as np
++import vtk
++from vtkmodules.util.numpy_support import numpy_to_vtk
++import torch
++import trimesh
++import trimesh.collision
++import meshio
++import time
++import os
++import csv
+ 
+ from collections import defaultdict
+ 
+@@ -243,7 +246,106 @@ def quad_skewness(pA, pB, pC, pD):
+     
+     # 截断到 [0, 1] 范围内，超过 1 说明严重扭曲
+     return min(max(skewness, 0.0), 1.0)
+-def evaluate_mesh_quality(points_np, prisms_list):
++
++def _safe_norm_batch(vectors):
++    return np.linalg.norm(vectors, axis=1)
++
++def _angle_batch(v1, v2):
++    norm_v1 = _safe_norm_batch(v1)
++    norm_v2 = _safe_norm_batch(v2)
++    valid = (norm_v1 >= 1e-12) & (norm_v2 >= 1e-12)
++    angles = np.zeros(len(v1), dtype=np.float64)
++    if np.any(valid):
++        cos_theta = np.einsum('ij,ij->i', v1[valid], v2[valid]) / (norm_v1[valid] * norm_v2[valid])
++        cos_theta = np.clip(cos_theta, -1.0, 1.0)
++        angles[valid] = np.degrees(np.arccos(cos_theta))
++    return angles
++
++def _triangle_skewness_batch(pA, pB, pC):
++    vAB = pB - pA; vAC = pC - pA
++    vBA = pA - pB; vBC = pC - pB
++    vCA = pA - pC; vCB = pB - pC
++    a1 = _angle_batch(vAB, vAC)
++    a2 = _angle_batch(vBA, vBC)
++    a3 = _angle_batch(vCA, vCB)
++    min_a = np.minimum(np.minimum(a1, a2), a3)
++    max_a = np.maximum(np.maximum(a1, a2), a3)
++    return np.maximum((max_a - 60.0) / 120.0, (60.0 - min_a) / 60.0)
++
++def _quad_skewness_batch(pA, pB, pC, pD):
++    diag1 = pC - pA
++    diag2 = pD - pB
++    n_face = np.cross(diag1, diag2)
++    n_norm = _safe_norm_batch(n_face)
++    skewness = np.ones(len(pA), dtype=np.float64)
++    valid_face = n_norm >= 1e-12
++    if not np.any(valid_face):
++        return skewness
++
++    n_unit = np.zeros_like(n_face, dtype=np.float64)
++    n_unit[valid_face] = n_face[valid_face] / n_norm[valid_face, None]
++    pts = (pA, pB, pC, pD)
++    angles = []
++    valid_edges = valid_face.copy()
++
++    for i in range(4):
++        p_prev = pts[i - 1]
++        p_curr = pts[i]
++        p_next = pts[(i + 1) % 4]
++        v1 = p_next - p_curr
++        v2 = p_prev - p_curr
++        norm_v1 = _safe_norm_batch(v1)
++        norm_v2 = _safe_norm_batch(v2)
++        edge_valid = (norm_v1 >= 1e-12) & (norm_v2 >= 1e-12)
++        valid_edges &= edge_valid
++        valid = valid_face & edge_valid
++        angle_deg = np.zeros(len(pA), dtype=np.float64)
++        if np.any(valid):
++            v1_unit = v1[valid] / norm_v1[valid, None]
++            v2_unit = v2[valid] / norm_v2[valid, None]
++            det = np.einsum('ij,ij->i', np.cross(v1_unit, v2_unit), n_unit[valid])
++            dot = np.einsum('ij,ij->i', v1_unit, v2_unit)
++            angle_valid = np.degrees(np.arctan2(det, dot))
++            angle_deg[valid] = np.where(angle_valid < 0.0, angle_valid + 360.0, angle_valid)
++        angles.append(angle_deg)
++
++    valid = valid_face & valid_edges
++    if np.any(valid):
++        stacked = np.vstack(angles)
++        min_a = np.min(stacked[:, valid], axis=0)
++        max_a = np.max(stacked[:, valid], axis=0)
++        skew_valid = np.maximum((max_a - 90.0) / 90.0, (90.0 - min_a) / 90.0)
++        skewness[valid] = np.clip(skew_valid, 0.0, 1.0)
++    return skewness
++
++def _evaluate_mesh_quality_chunk(points_np, prisms_np):
++    pts = points_np[prisms_np]
++    p0, p1, p2, p3, p4, p5 = [pts[:, i, :] for i in range(6)]
++
++    v1 = p1 - p0
++    v2 = p2 - p0
++    n_base = np.cross(v1, v2)
++    n_base_norm = _safe_norm_batch(n_base)
++    ortho_q = np.zeros(len(prisms_np), dtype=np.float64)
++    valid_base = n_base_norm > 1e-12
++    if np.any(valid_base):
++        n_unit = n_base[valid_base] / n_base_norm[valid_base, None]
++        e0 = p3[valid_base] - p0[valid_base]
++        e1 = p4[valid_base] - p1[valid_base]
++        e2 = p5[valid_base] - p2[valid_base]
++        oq0 = np.abs(np.einsum('ij,ij->i', e0, n_unit) / (_safe_norm_batch(e0) + 1e-12))
++        oq1 = np.abs(np.einsum('ij,ij->i', e1, n_unit) / (_safe_norm_batch(e1) + 1e-12))
++        oq2 = np.abs(np.einsum('ij,ij->i', e2, n_unit) / (_safe_norm_batch(e2) + 1e-12))
++        ortho_q[valid_base] = np.minimum(np.minimum(oq0, oq1), oq2)
++
++    s_base = _triangle_skewness_batch(p0, p1, p2)
++    s_top = _triangle_skewness_batch(p3, p4, p5)
++    s_side1 = _quad_skewness_batch(p0, p1, p4, p3)
++    s_side2 = _quad_skewness_batch(p1, p2, p5, p4)
++    s_side3 = _quad_skewness_batch(p2, p0, p3, p5)
++    skewness = np.maximum.reduce([s_base, s_top, s_side1, s_side2, s_side3])
++    return ortho_q, skewness
++def _evaluate_mesh_quality_scalar_reference(points_np, prisms_list):
+     """
+     遍历所有生成的三棱柱，计算并统计正交质量和歪斜率。
+     返回正交质量和歪斜率的列表。
+@@ -306,9 +408,395 @@ def evaluate_mesh_quality(points_np, prisms_list):
+     print(f"  *(注: 角度质量 Angular Quality 近似等于 1 - Skewness，当前平均角度质量约为: {1-sk_avg:.4f})*")
+     
+     return ortho_qualities, skewnesses
+-#============================================================================================
+ 
+-def generate_advancing_front_prism_mesh(model, base_mesh, inner_vertex_normals):
++def evaluate_mesh_quality(points_np, prisms_list):
++    """
++    Vectorized quality evaluation for prism meshes.
++    The formulas match the scalar implementation above, but the work is done in
++    chunks to avoid Python per-cell overhead and excessive temporary memory use.
++    """
++    print("\n--- Calculating mesh quality (Orthogonal Quality & Skewness) ---")
++    start_time = time.time()
++
++    prisms_np = np.asarray(prisms_list, dtype=np.int64)
++    chunk_size = 250000
++    ortho_chunks = []
++    skew_chunks = []
++
++    for start in range(0, len(prisms_np), chunk_size):
++        end = min(start + chunk_size, len(prisms_np))
++        oq_chunk, sk_chunk = _evaluate_mesh_quality_chunk(points_np, prisms_np[start:end])
++        ortho_chunks.append(oq_chunk)
++        skew_chunks.append(sk_chunk)
++
++    ortho_qualities = np.concatenate(ortho_chunks) if ortho_chunks else np.array([], dtype=np.float64)
++    skewnesses = np.concatenate(skew_chunks) if skew_chunks else np.array([], dtype=np.float64)
++
++    oq_min, oq_max, oq_avg = np.min(ortho_qualities), np.max(ortho_qualities), np.mean(ortho_qualities)
++    sk_min, sk_max, sk_avg = np.min(skewnesses), np.max(skewnesses), np.mean(skewnesses)
++
++    print(f"  [Orthogonal Quality] (1 best, 0 worst)")
++    print(f"    - Min: {oq_min:.4f}")
++    print(f"    - Max: {oq_max:.4f}")
++    print(f"    - Avg: {oq_avg:.4f}")
++
++    print(f"  [Equiangle Skewness] (0 best, 1 worst)")
++    print(f"    - Min: {sk_min:.4f}")
++    print(f"    - Max: {sk_max:.4f}")
++    print(f"    - Avg: {sk_avg:.4f}")
++    print(f"  *(Angular Quality is approximately 1 - Skewness; current average is {1-sk_avg:.4f})*")
++    print(f"  - Quality evaluation time: {time.time() - start_time:.2f} s")
++
++    return ortho_qualities, skewnesses
++#============================================================================================
++
++def build_vertex_neighbors_from_faces(faces, num_vertices):
++    neighbors = [set() for _ in range(num_vertices)]
++    for face in faces:
++        a, b, c = [int(v) for v in face]
++        neighbors[a].update((b, c))
++        neighbors[b].update((a, c))
++        neighbors[c].update((a, b))
++    return neighbors
++
++def _contact_point_to_numpy(contact):
++    point = getattr(contact, "point", contact)
++    return np.array([float(point[0]), float(point[1]), float(point[2])], dtype=np.float64)
++
++def build_ignored_face_sets_from_faces(faces, num_vertices, neighbor_ring=1):
++    vertex_faces = [set() for _ in range(num_vertices)]
++    vertex_neighbors = build_vertex_neighbors_from_faces(faces, num_vertices)
++
++    for face_id, face in enumerate(faces):
++        for vertex_id in face:
++            vertex_faces[int(vertex_id)].add(face_id)
++
++    ignored = []
++    for vertex_id in range(num_vertices):
++        visited = {vertex_id}
++        frontier = {vertex_id}
++        for _ in range(int(neighbor_ring)):
++            next_frontier = set()
++            for current in frontier:
++                next_frontier.update(vertex_neighbors[current])
++            next_frontier -= visited
++            visited.update(next_frontier)
++            frontier = next_frontier
++
++        ignored_faces = set()
++        for current in visited:
++            ignored_faces.update(vertex_faces[current])
++        ignored.append(ignored_faces)
++
++    return ignored
++
++def detect_candidate_front_segment_collision(candidate_mesh, start, end, ignored_faces):
++    segment = end - start
++    target_dist = float(np.linalg.norm(segment))
++    if target_dist < 1e-12:
++        return None
++
++    direction = segment / target_dist
++    ray_start = max(target_dist * 1e-5, 1e-9)
++    ray_end = max(target_dist * (1.0 - 1e-4), ray_start * 10.0)
++    if ray_end <= ray_start:
++        return None
++
++    origins = np.array([start + direction * ray_start], dtype=np.float64)
++    directions = np.array([direction], dtype=np.float64)
++    locations, _, triangle_ids = candidate_mesh.ray.intersects_location(
++        origins,
++        directions,
++        multiple_hits=True,
++    )
++
++    closest = None
++    for location, triangle_id in zip(locations, triangle_ids):
++        if int(triangle_id) in ignored_faces:
++            continue
++        hit_dist = float(np.dot(location - start, direction))
++        if hit_dist <= ray_start or hit_dist >= ray_end:
++            continue
++        if closest is None or hit_dist < closest:
++            closest = hit_dist
++
++    return closest
++
++def detect_candidate_front_segment_collisions_batch(
++    candidate_mesh,
++    base_points,
++    candidate_points,
++    ignored_face_sets,
++    active_indices=None,
++):
++    segments = candidate_points - base_points
++    target_dists = np.linalg.norm(segments, axis=1)
++    valid = target_dists >= 1e-12
++
++    directions = np.zeros_like(segments, dtype=np.float64)
++    directions[valid] = segments[valid] / target_dists[valid, None]
++
++    ray_starts = np.maximum(target_dists * 1e-5, 1e-9)
++    ray_ends = np.maximum(target_dists * (1.0 - 1e-4), ray_starts * 10.0)
++    valid &= ray_ends > ray_starts
++
++    hit_dists = np.full(len(base_points), np.nan, dtype=np.float64)
++    hit_triangle_ids = np.full(len(base_points), -1, dtype=np.int64)
++    hit_points = np.full((len(base_points), 3), np.nan, dtype=np.float64)
++    if not np.any(valid):
++        return hit_dists, hit_triangle_ids, hit_points
++
++    if active_indices is not None:
++        active_mask = np.zeros(len(base_points), dtype=bool)
++        active_mask[np.asarray(list(active_indices), dtype=np.int64)] = True
++        valid &= active_mask
++        if not np.any(valid):
++            return hit_dists, hit_triangle_ids, hit_points
++
++    valid_indices = np.nonzero(valid)[0]
++    batch_size = max(1, int(getattr(MeshConfig, "HI_SHRINK_RAY_BATCH_SIZE", 2048)))
++
++    for batch_start in range(0, len(valid_indices), batch_size):
++        batch_indices = valid_indices[batch_start:batch_start + batch_size]
++        origins = base_points[batch_indices] + directions[batch_indices] * ray_starts[batch_indices, None]
++        ray_dirs = directions[batch_indices]
++
++        locations, ray_ids, triangle_ids = candidate_mesh.ray.intersects_location(
++            origins,
++            ray_dirs,
++            multiple_hits=True,
++        )
++
++        for location, ray_id, triangle_id in zip(locations, ray_ids, triangle_ids):
++            vertex_id = int(batch_indices[int(ray_id)])
++            if int(triangle_id) in ignored_face_sets[vertex_id]:
++                continue
++
++            hit_dist = float(np.dot(location - base_points[vertex_id], directions[vertex_id]))
++            if hit_dist <= ray_starts[vertex_id] or hit_dist >= ray_ends[vertex_id]:
++                continue
++
++            if np.isnan(hit_dists[vertex_id]) or hit_dist < hit_dists[vertex_id]:
++                hit_dists[vertex_id] = hit_dist
++                hit_triangle_ids[vertex_id] = int(triangle_id)
++                hit_points[vertex_id] = location
++
++    return hit_dists, hit_triangle_ids, hit_points
++
++def expand_active_vertices(active_vertices, vertex_neighbors):
++    expanded = set(int(v) for v in active_vertices)
++    for vertex_id in list(expanded):
++        expanded.update(vertex_neighbors[vertex_id])
++    return expanded
++
++def append_hi_shrink_debug_csv(records):
++    debug_path = getattr(MeshConfig, "HI_SHRINK_DEBUG_CSV", None)
++    if not debug_path or not records:
++        return
++
++    debug_dir = os.path.dirname(debug_path)
++    if debug_dir:
++        os.makedirs(debug_dir, exist_ok=True)
++
++    fieldnames = [
++        "layer",
++        "iteration",
++        "local_vertex_id",
++        "old_global_vertex_id",
++        "new_global_vertex_id",
++        "hit_triangle_id",
++        "current_hi",
++        "hit_dist",
++        "hit_ratio",
++        "new_hi",
++        "shrink_ratio",
++        "base_x",
++        "base_y",
++        "base_z",
++        "candidate_x",
++        "candidate_y",
++        "candidate_z",
++        "hit_x",
++        "hit_y",
++        "hit_z",
++    ]
++
++    file_exists = os.path.exists(debug_path)
++    with open(debug_path, "a", newline="", encoding="utf-8") as csv_file:
++        writer = csv.DictWriter(csv_file, fieldnames=fieldnames)
++        if not file_exists:
++            writer.writeheader()
++        writer.writerows(records)
++
++def shrink_candidate_front_by_self_intersection(
++    base_points,
++    candidate_points,
++    directions,
++    local_faces,
++    current_thickness,
++    active_indices=None,
++    layer_idx=None,
++    iteration_idx=None,
++    local_old_indices=None,
++    local_new_indices=None,
++):
++    if len(local_faces) == 0:
++        return candidate_points, directions, 0, set()
++
++    candidate_mesh = trimesh.Trimesh(
++        vertices=candidate_points,
++        faces=local_faces,
++        process=False,
++    )
++    ignored_face_sets = build_ignored_face_sets_from_faces(local_faces, len(candidate_points), neighbor_ring=1)
++    adjusted = candidate_points.copy()
++    local_hi = np.linalg.norm(adjusted - base_points, axis=1)
++    min_hi = max(float(current_thickness) * float(MeshConfig.HI_SHRINK_MIN_RATIO), 1e-12)
++    safety = float(MeshConfig.HI_SHRINK_SAFETY_FACTOR)
++    changed = 0
++
++    hit_dists, hit_triangle_ids, hit_points = detect_candidate_front_segment_collisions_batch(
++        candidate_mesh,
++        base_points,
++        candidate_points,
++        ignored_face_sets,
++        active_indices=active_indices,
++    )
++
++    changed_vertices = set()
++    debug_records = []
++    for vertex_id, hit_dist in enumerate(hit_dists):
++        if np.isnan(hit_dist):
++            continue
++
++        current_dist = float(local_hi[vertex_id])
++        if current_dist < 1e-12:
++            continue
++
++        new_hi = max(min_hi, safety * hit_dist)
++        if new_hi >= current_dist - 1e-12:
++            continue
++
++        direction = directions[vertex_id]
++        direction_norm = np.linalg.norm(direction)
++        if direction_norm < 1e-12:
++            base_point = base_points[vertex_id]
++            candidate_point = candidate_points[vertex_id]
++            direction = (candidate_point - base_point) / current_dist
++        else:
++            direction = direction / direction_norm
++
++        adjusted[vertex_id] = base_points[vertex_id] + direction * new_hi
++        changed += 1
++        changed_vertices.add(vertex_id)
++        if layer_idx is not None and iteration_idx is not None:
++            hit_point = hit_points[vertex_id]
++            debug_records.append({
++                "layer": int(layer_idx) + 1,
++                "iteration": int(iteration_idx) + 1,
++                "local_vertex_id": int(vertex_id),
++                "old_global_vertex_id": int(local_old_indices[vertex_id]) if local_old_indices is not None else -1,
++                "new_global_vertex_id": int(local_new_indices[vertex_id]) if local_new_indices is not None else -1,
++                "hit_triangle_id": int(hit_triangle_ids[vertex_id]),
++                "current_hi": current_dist,
++                "hit_dist": float(hit_dist),
++                "hit_ratio": float(hit_dist / current_dist) if current_dist > 1e-12 else np.nan,
++                "new_hi": float(new_hi),
++                "shrink_ratio": float(new_hi / current_dist) if current_dist > 1e-12 else np.nan,
++                "base_x": float(base_points[vertex_id][0]),
++                "base_y": float(base_points[vertex_id][1]),
++                "base_z": float(base_points[vertex_id][2]),
++                "candidate_x": float(candidate_points[vertex_id][0]),
++                "candidate_y": float(candidate_points[vertex_id][1]),
++                "candidate_z": float(candidate_points[vertex_id][2]),
++                "hit_x": float(hit_point[0]),
++                "hit_y": float(hit_point[1]),
++                "hit_z": float(hit_point[2]),
++            })
++
++    append_hi_shrink_debug_csv(debug_records)
++
++    new_dirs = adjusted - base_points
++    norms = np.linalg.norm(new_dirs, axis=1, keepdims=True)
++    fallback = norms[:, 0] < 1e-12
++    norms[fallback] = 1.0
++    new_dirs = new_dirs / norms
++    new_dirs[fallback] = directions[fallback]
++    return adjusted, new_dirs, changed, changed_vertices
++
++def shrink_candidate_front_by_contacts(base_points, candidate_points, directions, contact_data, current_thickness):
++    if not contact_data:
++        return candidate_points, directions, 0
++
++    adjusted = candidate_points.copy()
++    local_hi = np.linalg.norm(adjusted - base_points, axis=1)
++    min_hi = max(float(current_thickness) * float(MeshConfig.HI_SHRINK_MIN_RATIO), 1e-12)
++    safety = float(MeshConfig.HI_SHRINK_SAFETY_FACTOR)
++    changed = set()
++
++    for contact in contact_data:
++        hit_point = _contact_point_to_numpy(contact)
++        nearest = int(np.argmin(np.linalg.norm(adjusted - hit_point, axis=1)))
++        direction = directions[nearest]
++        direction_norm = np.linalg.norm(direction)
++        if direction_norm < 1e-12:
++            continue
++        direction = direction / direction_norm
++        hit_dist = float(np.dot(hit_point - base_points[nearest], direction))
++        if hit_dist <= 1e-12:
++            continue
++        new_hi = max(min_hi, safety * hit_dist)
++        if new_hi >= local_hi[nearest] - 1e-12:
++            continue
++        adjusted[nearest] = base_points[nearest] + direction * new_hi
++        local_hi[nearest] = new_hi
++        changed.add(nearest)
++
++    new_dirs = adjusted - base_points
++    norms = np.linalg.norm(new_dirs, axis=1, keepdims=True)
++    fallback = norms[:, 0] < 1e-12
++    norms[fallback] = 1.0
++    new_dirs = new_dirs / norms
++    new_dirs[fallback] = directions[fallback]
++    return adjusted, new_dirs, len(changed)
++
++def smooth_candidate_front_after_hi(base_points, candidate_points, directions, local_faces):
++    if not MeshConfig.ENABLE_HI_SHRINK_NORMAL_SMOOTHING:
++        return candidate_points, directions
++
++    neighbors = build_vertex_neighbors_from_faces(local_faces, len(candidate_points))
++    smoothed = candidate_points.copy()
++    original_hi = np.linalg.norm(candidate_points - base_points, axis=1)
++    factor = float(MeshConfig.HI_SMOOTHING_FACTOR)
++
++    for _ in range(int(MeshConfig.HI_SMOOTHING_ITERS)):
++        updated = smoothed.copy()
++        for vertex_id, nbrs in enumerate(neighbors):
++            if not nbrs:
++                continue
++            avg = np.mean(smoothed[list(nbrs)], axis=0)
++            updated[vertex_id] = (1.0 - factor) * smoothed[vertex_id] + factor * avg
++
++        if not MeshConfig.HI_SMOOTHING_CAN_CHANGE_HI:
++            vectors = updated - base_points
++            lengths = np.linalg.norm(vectors, axis=1, keepdims=True)
++            fallback = lengths[:, 0] < 1e-12
++            lengths[fallback] = 1.0
++            new_dirs = vectors / lengths
++            new_dirs[fallback] = directions[fallback]
++            updated = base_points + new_dirs * original_hi[:, None]
++
++        smoothed = updated
++
++    new_dirs = smoothed - base_points
++    norms = np.linalg.norm(new_dirs, axis=1, keepdims=True)
++    fallback = norms[:, 0] < 1e-12
++    norms[fallback] = 1.0
++    new_dirs = new_dirs / norms
++    new_dirs[fallback] = directions[fallback]
++    return smoothed, new_dirs
++
++def generate_advancing_front_prism_mesh(model, base_mesh, inner_vertex_normals):
+     """
+     Generates a multi-layer prism mesh using an advancing front method,
+     with dynamic layer control and advanced quality checks.
+@@ -333,19 +821,23 @@ def generate_advancing_front_prism_mesh(model, base_mesh, inner_vertex_normals):
+     # ====================================================================
+     # [新增] 初始化 Trimesh 动态碰撞管理器 (用于全局防穿模检测)
+     # ====================================================================
+-    try:
++    if False:
+         collision_manager = trimesh.collision.CollisionManager()
+         # 将最内层的基准物面加入碰撞管理器，作为绝对不可逾越的“静态障碍物”
+         collision_manager.add_object('base_mesh', base_mesh)
+         historical_fronts = []  # 用于记录历史前沿，防止网格回旋穿模
+-        collision_enabled = False
++        collision_enabled = bool(MeshConfig.ENABLE_COLLISION_HI_SHRINK)
+         print("  - [Init] Trimesh 碰撞管理器初始化成功 (FCL backend active).")
+-    except ValueError:
++    if False:
+         print("  - [警告] 未检测到 python-fcl，碰撞检测不可用！请运行 pip install python-fcl")
+         collision_enabled = False
+     # ====================================================================
+ 
+-    for layer_idx in range(MeshConfig.NUM_LAYERS):
++    collision_enabled = bool(MeshConfig.ENABLE_COLLISION_HI_SHRINK)
++    if collision_enabled:
++        print("  - [Init] Current-layer self-intersection hi shrink is enabled.")
++
++    for layer_idx in range(MeshConfig.NUM_LAYERS):
+         if not outer_boundary_faces:
+             print(f"  - 前沿已消失，在第 {layer_idx + 1} 层提前终止。")
+             break
+@@ -357,7 +849,18 @@ def generate_advancing_front_prism_mesh(model, base_mesh, inner_vertex_normals):
+         boundary_points_coords = np.array([all_points[i] for i in boundary_point_indices])
+         
+         # 1. 原始预测方向
+-        direction_vecs = evaluate_pinn_field_3d(model, boundary_points_coords, base_mesh, inner_vertex_normals)
++        direction_vecs, field_debug = evaluate_pinn_field_3d(
++            model, boundary_points_coords, base_mesh, inner_vertex_normals, return_debug=True
++        )
++        print(
++            "    - Field debug: "
++            f"|net| mean={field_debug['network_norm'].mean():.4e}, "
++            f"min={field_debug['network_norm'].min():.4e}, "
++            f"max={field_debug['network_norm'].max():.4e}, "
++            f"ratio mean={field_debug['effective_ratio'].mean():.4e}, "
++            f"min={field_debug['effective_ratio'].min():.4e}, "
++            f"max={field_debug['effective_ratio'].max():.4e}"
++        )
+         # 先做一次归一化
+         direction_vecs = direction_vecs / (np.linalg.norm(direction_vecs, axis=1)[:, None] + 1e-9)
+         
+@@ -517,7 +1020,7 @@ def generate_advancing_front_prism_mesh(model, base_mesh, inner_vertex_normals):
+ 
+         is_collision = False
+        
+-        if collision_enabled:
++        if False and collision_enabled:
+             try:
+                 # 1. 提取当前这一层即将生成的新前沿表面网格
+                 # process=True 极其重要，自动清理未引用的旧顶点，只保留纯净外壳
+@@ -566,7 +1069,91 @@ def generate_advancing_front_prism_mesh(model, base_mesh, inner_vertex_normals):
+                 print(f"    - Trimesh 相交检测异常跳过: {e}")
+ 
+         # 触发拦截
+-        if is_collision:
++        if collision_enabled:
++            try:
++                local_old_indices = list(old_idx_to_new_idx_map.keys())
++                local_new_indices = [old_idx_to_new_idx_map[idx] for idx in local_old_indices]
++                local_new_to_local = {new_idx: local_idx for local_idx, new_idx in enumerate(local_new_indices)}
++                local_faces = [
++                    [local_new_to_local[idx] for idx in face]
++                    for face in next_outer_boundary_faces
++                    if all(idx in local_new_to_local for idx in face)
++                ]
++                local_vertex_neighbors = build_vertex_neighbors_from_faces(local_faces, len(local_new_indices))
++                active_vertices = None
++                is_collision = True
++
++                for hi_iter in range(int(MeshConfig.HI_SHRINK_MAX_ITERATIONS)):
++                    base_points_local = np.array([all_points[idx] for idx in local_old_indices], dtype=np.float64)
++                    candidate_points_local = np.array([temp_all_points[idx] for idx in local_new_indices], dtype=np.float64)
++                    directions_local = np.array([temp_all_vectors[idx] for idx in local_new_indices], dtype=np.float64)
++
++                    candidate_points_local, directions_local, changed_count, changed_vertices = shrink_candidate_front_by_self_intersection(
++                        base_points_local,
++                        candidate_points_local,
++                        directions_local,
++                        local_faces,
++                        current_thickness,
++                        active_indices=active_vertices if getattr(MeshConfig, "HI_SHRINK_USE_ACTIVE_SET", True) else None,
++                        layer_idx=layer_idx,
++                        iteration_idx=hi_iter,
++                        local_old_indices=local_old_indices,
++                        local_new_indices=local_new_indices,
++                    )
++
++                    if changed_count == 0:
++                        is_collision = False
++                        print(f"  -> [Self-Intersection] Layer {layer_idx + 1}: no current-layer segment hits.")
++                        break
++
++                    candidate_points_local, directions_local = smooth_candidate_front_after_hi(
++                        base_points_local,
++                        candidate_points_local,
++                        directions_local,
++                        local_faces,
++                    )
++
++                    for local_idx, new_idx in enumerate(local_new_indices):
++                        temp_all_points[new_idx] = candidate_points_local[local_idx]
++                        temp_all_vectors[new_idx] = directions_local[local_idx]
++
++                    active_vertices = changed_vertices
++                    if MeshConfig.ENABLE_HI_SHRINK_NORMAL_SMOOTHING:
++                        active_vertices = expand_active_vertices(active_vertices, local_vertex_neighbors)
++
++                    print(
++                        f"  -> [Self-Intersection] Iter {hi_iter + 1}: "
++                        f"reduced local hi for {changed_count} vertices; "
++                        f"next active rays = {len(active_vertices)}."
++                    )
++
++                if is_collision:
++                    base_points_local = np.array([all_points[idx] for idx in local_old_indices], dtype=np.float64)
++                    candidate_points_local = np.array([temp_all_points[idx] for idx in local_new_indices], dtype=np.float64)
++                    directions_local = np.array([temp_all_vectors[idx] for idx in local_new_indices], dtype=np.float64)
++                    _, _, remaining_hits, _ = shrink_candidate_front_by_self_intersection(
++                        base_points_local,
++                        candidate_points_local,
++                        directions_local,
++                        local_faces,
++                        current_thickness,
++                    )
++                    if remaining_hits == 0:
++                        is_collision = False
++                        print("  -> [Self-Intersection] Final recheck passed; continue advancing.")
++
++                if is_collision:
++                    print(
++                        "  -> [Self-Intersection] Max iterations reached; "
++                        "remaining hits are kept and advancing continues."
++                    )
++                    is_collision = False
++
++            except Exception as e:
++                print(f"    - Current-layer self-intersection check failed, skip hi shrink: {e}")
++                is_collision = False
++
++        if is_collision:
+             print(f"  -> [操作] 取消该层生成并提前中断。最终停留在第 {layer_idx} 层。")
+             break
+ 
+@@ -672,6 +1259,7 @@ if __name__ == "__main__":
+         model_save_path = Files.MODEL_SAVE_HASH
+         geo_save_path = Files.GEOMETRY_SAVE_HASH
+         mesh_save_path = Files.FINAL_PRISM_MESH_HASH
++        print(f"此次使用参数为HASH_RES={PINNConfig.HASH_MAX_RES}")
+     else:
+         print("[System] 模式: MLP (Baseline)")
+         model_save_path = Files.MODEL_SAVE
+@@ -752,4 +1340,4 @@ if __name__ == "__main__":
+     except Exception as e:
+         import traceback
+         print(f"\n发生意外错误: {e}")
+-        traceback.print_exc()
+\ No newline at end of file
++        traceback.print_exc()
+diff --git a/train_model_3d.py b/train_model_3d.py
+index 6adf1c9..16ec433 100644
+--- a/train_model_3d.py
++++ b/train_model_3d.py
+@@ -12,7 +12,7 @@ from scipy.spatial import KDTree
+ from scipy.interpolate import Rbf
+ 
+ # Import configurations and utilities from separate files
+-from config import General, Files, PINN as PINNConfig, Training as TrainConfig
++from config import General, Files, PINN as PINNConfig, Training as TrainConfig, MeshGeneration as MeshConfig
+ from utils import PINN,SmoothHashPINN,compute_laplacian,find_closest_projection_and_interpolate_normals_3d, calculate_f_d,find_k_closest_projections_and_interpolate_normals_3d
+ 
+ # --- START OF MODIFIED VTK EXPORT FUNCTION ---
+@@ -184,6 +184,27 @@ def sample_points_in_domain_3d(outer_mesh, inner_mesh, inner_vertex_normals):
+     print("  - 开始在3D环形域内生成物理点 (新策略)...")
+     start_time = time.time()
+     print("    - (1/5) 通过四面体剖分生成体积点...")
++    if not getattr(TrainConfig, "USE_TETGEN_DOMAIN_POINTS", True):
++        print("      - [System] TetGen domain points disabled; using pushed domain points only.")
++        sample_layers = [1, 2, 5, 10, 15, 20, 25, MeshConfig.NUM_LAYERS]
++        if abs(MeshConfig.GROWTH_RATE - 1.0) < 1e-12:
++            push_distances = [
++                MeshConfig.FIRST_LAYER_THICKNESS * layer
++                for layer in sample_layers
++            ]
++        else:
++            push_distances = [
++                MeshConfig.FIRST_LAYER_THICKNESS
++                * (MeshConfig.GROWTH_RATE ** layer - 1.0)
++                / (MeshConfig.GROWTH_RATE - 1.0)
++                for layer in sample_layers
++            ]
++        vertices = inner_mesh.vertices
++        pushed_points = np.vstack([vertices + dist * inner_vertex_normals for dist in push_distances])
++        final_domain_points = np.unique(pushed_points, axis=0)
++        print(f"      - Pushed domain points: {len(final_domain_points)} ({len(push_distances)} layers).")
++        print(f"  - Domain point generation finished with {len(final_domain_points)} points, time {time.time() - start_time:.2f} s.")
++        return final_domain_points.astype(np.float32)
+     outer_faces_pv = np.hstack([np.full((len(outer_mesh.faces), 1), 3), outer_mesh.faces])
+     inner_faces_pv = np.hstack([np.full((len(inner_mesh.faces), 1), 3), inner_mesh.faces + len(outer_mesh.vertices)])
+     combined_vertices = np.vstack([outer_mesh.vertices, inner_mesh.vertices])
+@@ -205,7 +226,23 @@ def sample_points_in_domain_3d(outer_mesh, inner_mesh, inner_vertex_normals):
+         print("\n      - 错误: Tetgen 剖分失败。", e)
+         tet_points = np.empty((0, 3), dtype=np.float32)
+     print("    - (2/5) 沿法线方向在物面附近添加分层点...")
+-    push_distances = [0.01,0.001,0.0001] 
++    #push_distances = [0.01,0.001,0.0001] 
++    # Optional: compact near-wall samples aligned with current mesh growth settings.
++    # Uncomment this block when you want the smooth-loss samples to cover the
++    # cumulative heights actually used by boundary-layer generation.
++    sample_layers = [1, 2, 5, 10, 15, 20, 25, MeshConfig.NUM_LAYERS]
++    if abs(MeshConfig.GROWTH_RATE - 1.0) < 1e-12:
++        push_distances = [
++            MeshConfig.FIRST_LAYER_THICKNESS * layer
++            for layer in sample_layers
++        ]
++    else:
++        push_distances = [
++            MeshConfig.FIRST_LAYER_THICKNESS
++            * (MeshConfig.GROWTH_RATE ** layer - 1.0)
++            / (MeshConfig.GROWTH_RATE - 1.0)
++            for layer in sample_layers
++        ]
+     vertices = inner_mesh.vertices
+     pushed_points_list = []
+     for dist in push_distances:
+@@ -428,6 +465,7 @@ def solve_potential_field_with_pinn_3d(inner_mesh_data, outer_mesh, outer_vertex
+     ABLATION_MODE = "baseline"
+ 
+     f_d_bc_outer = calculate_f_d(d_bc_outer)
++    f_d_bc_inner = calculate_f_d(d_bc_inner)
+ 
+     if not is_hash_mode:
+         p_bc_outer_aug = torch.cat([p_bc_outer_xyz, d_bc_outer], dim=1)
+@@ -465,15 +503,23 @@ def solve_potential_field_with_pinn_3d(inner_mesh_data, outer_mesh, outer_vertex
+         else:
+             net_out_bc_inner = pinn_model(p_bc_inner_aug)
+             
++        u_hat_bc_inner = PINNConfig.HYBRID * target_bc_inner + f_d_bc_inner * net_out_bc_inner
++            
+         if ABLATION_MODE == "baseline":
++            # Original version:
+             cos_sim_inner = F.cosine_similarity(net_out_bc_inner, target_bc_inner, dim=1)
++            #cos_sim_inner = F.cosine_similarity(u_hat_bc_inner, target_bc_inner, dim=1)
+             loss_bc_inner = torch.mean(1.0 - cos_sim_inner)
+ 
+         elif ABLATION_MODE == "chord":
++            # Original version:
+             loss_bc_inner = torch.mean(torch.sum((net_out_bc_inner - target_bc_inner) ** 2, dim=1))
++            # loss_bc_inner = torch.mean(torch.sum((u_hat_bc_inner - target_bc_inner) ** 2, dim=1))
+ 
+         elif ABLATION_MODE == "norm":
++            # Original version:
+             norm_inner = torch.norm(net_out_bc_inner + 1e-8, p=2, dim=1)
++            #norm_inner = torch.norm(u_hat_bc_inner + 1e-8, p=2, dim=1)
+             loss_bc_inner = torch.mean((norm_inner - 1.0) ** 2)
+         total_loss = (TrainConfig.LAMBDA_BC_OUTER * loss_bc_outer + TrainConfig.LAMBDA_BC_INNER * loss_bc_inner)
+         
+@@ -481,19 +527,20 @@ def solve_potential_field_with_pinn_3d(inner_mesh_data, outer_mesh, outer_vertex
+         loss_smooth = torch.tensor(0.0, device=General.DEVICE)
+         if is_hash_mode:
+             # 1. 增大 Batch Size 以喂饱 GPU
+-            batch_size = 1024 # <--- [修改] 增大到 4096
++            batch_size = 4096 # <--- [修改] 增大到 4096
+             n_domain = domain_pts_tensor.shape[0]
+             
+             # 2. 直接在 GPU 上生成随机索引
+             # torch.randint 比 randperm 更快，且 device=General.DEVICE 避免了 CPU->GPU 拷贝
+             if n_domain > batch_size:
+-                idx = torch.randint(0, n_domain, (batch_size,), device=General.DEVICE)
++                idx = torch.randperm(n_domain, device=General.DEVICE)[:batch_size]
+                 batch_x = domain_pts_tensor[idx] # 显存内索引，速度极快
+             else:
+                 batch_x = domain_pts_tensor
+             
+             # 3. 使用有限差分法 (确保 utils.py 里的 compute_laplacian 已经是有限差分版本)
+-            lap_val = compute_laplacian(pinn_model, batch_x, eps=1e-3)
++            eps = 2.0/ PINNConfig.HASH_MAX_RES
++            lap_val = compute_laplacian(pinn_model, batch_x, eps)
+             loss_smooth = torch.mean(lap_val ** 2)
+             
+             total_loss += TrainConfig.LAMBDA_SMOOTH * loss_smooth
+@@ -558,6 +605,7 @@ if __name__ == "__main__":
+         print("--- 正在对外边界应用相同的归一化变换 ---")
+         raw_outer_mesh.vertices -= center
+         raw_outer_mesh.vertices /= scale
++        print(f"scale大小为{scale}")
+         norm_outer_mesh = raw_outer_mesh
+         print("  - 外边界归一化完成。")
+         inner_vertex_normals = get_angle_weighted_vertex_normals(norm_inner_mesh)
+diff --git a/utils.py b/utils.py
+index 90b164f..94e405d 100644
+--- a/utils.py
++++ b/utils.py
+@@ -252,11 +252,11 @@ class SmoothHashPINN(nn.Module):
+         interpolated = (feats * corner_weights).sum(dim=2)
+         
+         # 7. 拼接并通过 MLP
+-        # [N, L, F] -> [N, L*F]
+-        encoded = interpolated.view(interpolated.shape[0], -1)
+-        out = self.mlp(encoded)
+-        
+-        return out
++        # [N, L, F] -> [N, L*F]
++        encoded = interpolated.view(interpolated.shape[0], -1)
++        out = self.mlp(encoded)
++        
++        return out
+ 
+ # ==============================================================================
+ #  辅助函数
+@@ -389,7 +389,7 @@ def find_k_closest_projections_and_interpolate_normals_3d(points, inner_mesh, in
+     
+     return final_distances.astype(np.float32), final_normals.astype(np.float32)
+ 
+-def evaluate_pinn_field_3d(model, points_xyz_np, inner_mesh, inner_vertex_normals):
++def evaluate_pinn_field_3d(model, points_xyz_np, inner_mesh, inner_vertex_normals, return_debug=False):
+     """
+     Evaluates the trained PINN model to get direction vectors.
+     Handles both 'HashGrid' (3D input) and 'MLP' (4D input) modes automatically.
+@@ -420,4 +420,14 @@ def evaluate_pinn_field_3d(model, points_xyz_np, inner_mesh, inner_vertex_normal
+         u_hat = PINNConfig.HYBRID * normals_bc_tensor + f_d * network_output
+         
+         # 返回 numpy 数组，方便后续处理
+-        return u_hat.cpu().numpy()
++        if return_debug:
++            network_norm = torch.norm(network_output, p=2, dim=1)
++            effective_ratio = (f_d.squeeze(1) * network_norm) / (PINNConfig.HYBRID + 1e-12)
++            debug_info = {
++                "distances": distances_d_tensor.squeeze(1).cpu().numpy(),
++                "f_d": f_d.squeeze(1).cpu().numpy(),
++                "network_norm": network_norm.cpu().numpy(),
++                "effective_ratio": effective_ratio.cpu().numpy(),
++            }
++            return u_hat.cpu().numpy(), debug_info
++        return u_hat.cpu().numpy()

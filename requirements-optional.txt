@@ -1,0 +1,8 @@
+# Optional single-layer MeshLib preprocessing and outer-surface optimization.
+meshlib
+# Loss/histogram plotting and spreadsheet access.
+pandas
+plotly
+openpyxl
+# Optional global collision backend; absence changes available collision checks.
+python-fcl

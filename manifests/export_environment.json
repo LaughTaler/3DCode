@@ -1,0 +1,21 @@
+{
+  "python": "3.10.19 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 16:41:31) [MSC v.1929 64 bit (AMD64)]",
+  "executable": "E:\\tools\\miniConda\\python.exe",
+  "note": "Inventory of export interpreter only; NOT the historical training environment.",
+  "packages": {
+    "torch": null,
+    "numpy": "2.2.6",
+    "scipy": null,
+    "trimesh": null,
+    "vtk": "9.6.2",
+    "pyvista": "0.48.4",
+    "tetgen": null,
+    "meshio": null,
+    "rtree": null,
+    "meshlib": "3.1.2.192",
+    "matplotlib": "3.10.9",
+    "pandas": null,
+    "plotly": null,
+    "python-fcl": "0.7.0.10"
+  }
+}

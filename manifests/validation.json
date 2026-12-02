@@ -1,0 +1,71 @@
+{
+  "date": "2026-11-30",
+  "timezone": "Asia/Shanghai",
+  "status": "passed",
+  "full_bundle_integrity": {
+    "mapped_files": 892,
+    "inline_original_copies": 329,
+    "unique_asset_objects": 393,
+    "archives": 81,
+    "all_archive_sizes_and_sha256": "passed",
+    "all_reassembled_object_sizes_and_sha256": "passed",
+    "zip_crc": "passed",
+    "python_sources_compiled": 69,
+    "archive_data_extracted_for_full_check": false
+  },
+  "source_coverage": {
+    "newinput_expected_files": 586,
+    "newinput_manifest_files": 586,
+    "exact_coverage": true,
+    "archived_configs": 36,
+    "referenced_inputs": [
+      "20.vtk",
+      "e10.vtk",
+      "e24.vtk",
+      "latest_r.vtk",
+      "pl001_xit.vtk"
+    ],
+    "all_referenced_inputs_selected": true
+  },
+  "actual_restore_round_trip": {
+    "files": 6,
+    "inputs": [
+      "pl001_xit.vtk",
+      "e24.vtk",
+      "latest_r.vtk",
+      "bunny.o.vtk",
+      "finalvtk/bunny.o.vtk",
+      "hash/Ablation_new/newinput/structure/rabbit/hashgrid/pinn_model_3d.pth"
+    ],
+    "byte_comparison_to_originals": "passed",
+    "temporary_restored_copy_removed": true
+  },
+  "preprocessing_smoke_tests": {
+    "normal": "passed: 6 vertices and 1 WEDGE",
+    "normalized": "passed: 6 vertices and 1 WEDGE plus normalization metadata",
+    "existing_output_protection": "passed"
+  },
+  "restore_fixture_checks": [
+    "cross-archive parts",
+    "duplicate content across destination paths and groups",
+    "missing archive rejection",
+    "archive corruption rejection",
+    "whole-object hash mismatch rejection",
+    "existing different file protection",
+    "path traversal rejection",
+    "temporary file cleanup",
+    "insufficient disk-space preflight"
+  ],
+  "runtime_tests": {
+    "full_neural_training": "not_run: export interpreter lacks torch and other dependencies",
+    "full_case_mesh_generation": "not_run",
+    "meshlib_pipeline": "not_run",
+    "alm_runtime": "not_run"
+  },
+  "manifest_sha256": {
+    "files.json": "bec87f44172e978a3d38c616a52d3588aa6aa7114c235008144551cdd21f94f2",
+    "archives.json": "5f509b206ee7ca4e98d8967e4b139b61d9940223e14bf1676857ec4394f3b1f5"
+  },
+  "original_files_moved_or_edited": false,
+  "github_upload_performed": false
+}

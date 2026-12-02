@@ -1,0 +1,64 @@
+{
+  "groups": {
+    "core": {
+      "files": 441,
+      "restored_bytes": 6419031824,
+      "inline_bytes": 2555394,
+      "archives": 39,
+      "archive_bytes": 2810302487
+    },
+    "optional_current": {
+      "files": 28,
+      "restored_bytes": 990616664,
+      "inline_bytes": 72023,
+      "archives": 6,
+      "archive_bytes": 304320834
+    },
+    "optional_exploratory": {
+      "files": 134,
+      "restored_bytes": 3134503840,
+      "inline_bytes": 880318,
+      "archives": 17,
+      "archive_bytes": 1305457691
+    },
+    "optional_visualizations": {
+      "files": 64,
+      "restored_bytes": 2255797873,
+      "inline_bytes": 0,
+      "archives": 14,
+      "archive_bytes": 1014439747
+    },
+    "optional_paper": {
+      "files": 91,
+      "restored_bytes": 525310854,
+      "inline_bytes": 875782,
+      "archives": 4,
+      "archive_bytes": 358551420
+    },
+    "optional_alm": {
+      "files": 134,
+      "restored_bytes": 24204483,
+      "inline_bytes": 456692,
+      "archives": 1,
+      "archive_bytes": 8925262
+    }
+  },
+  "selected_files": 892,
+  "selected_bytes": 13349465538,
+  "unique_asset_objects": 393,
+  "unique_asset_bytes": 9631195869,
+  "archive_count": 81,
+  "archive_bytes": 5801997441,
+  "largest_archive_bytes": 93889315,
+  "source_git_head": "1f3c3673e7aa378ec13d0f7f3ae780b2e37bab53",
+  "excluded": [
+    "Independent 2D code not located",
+    "older hash_res_max and smoothstep sweeps",
+    "old/ stale outputs",
+    "test/ airfoil coordinate library",
+    "nested Git directories",
+    "paper ZIP duplicates and temporary Office lock files",
+    "debug binaries and build caches",
+    "Fluent solver files not located"
+  ]
+}

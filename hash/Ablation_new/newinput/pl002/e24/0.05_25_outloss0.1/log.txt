@@ -1,0 +1,60 @@
+PS E:\ProjectCode\codePY\mesh_model_train\3d> & E:\tools\miniConda\envs\pytorch_cuda12_41\python.exe e:/ProjectCode/codePY/mesh_model_train/3d/generate_mesh_3d.py
+
+[Mode] 当前运行模式: GPU 加速 (NVIDIA GeForce RTX 3050 Ti Laptop GPU)
+Using device: cuda:0
+[System] 模式: HashGrid (Instant NGP)
+此次使用参数为HASH_RES=512
+--- 正在加载预训练模型和几何数据 ---
+  - 从 'hash/geometry_data_3d.npz' 加载几何数据成功。
+  - [Init] 初始化 SmoothHashPINN...
+  - 从 'hash/pinn_model_3d.pth' 加载模型权重成功。
+--- 使用带动态层数控制和相交检测的推进前沿法生成网格 ---
+  - [Init] Trimesh 碰撞管理器初始化成功 (FCL backend active).
+  - 推进第 1/25 层... (前沿面数: 85234)
+  - 推进第 2/25 层... (前沿面数: 85234)
+  - 推进第 3/25 层... (前沿面数: 85234)
+  - 推进第 4/25 层... (前沿面数: 85234)
+  - 推进第 5/25 层... (前沿面数: 85234)
+  - 推进第 6/25 层... (前沿面数: 85234)
+  - 推进第 7/25 层... (前沿面数: 85234)
+  - 推进第 8/25 层... (前沿面数: 85234)
+  - 推进第 9/25 层... (前沿面数: 85234)
+  - 推进第 10/25 层... (前沿面数: 85234)
+  - 推进第 11/25 层... (前沿面数: 85234)
+  - 推进第 12/25 层... (前沿面数: 85234)
+  - 推进第 13/25 层... (前沿面数: 85234)
+  - 推进第 14/25 层... (前沿面数: 85234)
+  - 推进第 15/25 层... (前沿面数: 85234)
+  - 推进第 16/25 层... (前沿面数: 85234)
+  - 推进第 17/25 层... (前沿面数: 85234)
+  - 推进第 18/25 层... (前沿面数: 85234)
+  - 推进第 19/25 层... (前沿面数: 85234)
+  - 推进第 20/25 层... (前沿面数: 85234)
+  - 推进第 21/25 层... (前沿面数: 85234)
+  - 推进第 22/25 层... (前沿面数: 85234)
+  - 推进第 23/25 层... (前沿面数: 85234)
+  - 推进第 24/25 层... (前沿面数: 85234)
+  - 推进第 25/25 层... (前沿面数: 85234)
+
+--- 正在将生成的网格及向量场保存到 hash/pinn_prism_mesh_3d.vtk ---
+  - 保存成功！网格包含 1108094 个点和 2130850 个单元 (包含物面和流体域)。
+
+--- 正在提取并保存最外层边界层表面 ---
+--- 正在保存最外层表面至 old/pinn_prism_mesh_3d_outer_surface.vtk ---
+  - 表面保存成功！包含 85234 个三角面片。
+  - 最外层表面已保存至: old/pinn_prism_mesh_3d_outer_surface.vtk
+
+--- Calculating mesh quality (Orthogonal Quality & Skewness) ---
+  [Orthogonal Quality] (1 best, 0 worst)
+    - Min: 0.0000
+    - Max: 1.0000
+    - Avg: 0.9567
+  [Equiangle Skewness] (0 best, 1 worst)
+    - Min: 0.0002
+    - Max: 1.0000
+    - Avg: 0.2579
+  *(Angular Quality is approximately 1 - Skewness; current average is 0.7421)*
+  - Quality evaluation time: 20.02 s
+  - 质量数据已成功保存为 .npy 文件！
+
+成功! 网格生成完毕，已保存到: 'old/pinn_prism_mesh_3d.vtk'
