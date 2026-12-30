@@ -26,6 +26,7 @@ def blend_reference(normals, guides, distance, core, outer):
 
 def build_reference(mesh, normals, guides, scale):
     height = Mesh.FIRST_LAYER_THICKNESS * np.sum(Mesh.GROWTH_RATE**np.arange(Mesh.REFERENCE_LAYERS))
+    height = getattr(Mesh, "FEATURE_HEIGHT", height)
     core, outer = height*Settings.CORE_FRACTION, height*Settings.OUTER_FRACTION
     if not 0 <= core < outer <= height:
         raise ValueError("Concave radii must lie within the V4 fan exclusion distance")

@@ -147,7 +147,8 @@ def prepare_reference(
     seam = crease_distance == 0
     result = reference.copy()
     if seam.any() and np.any(alpha > 0):
-        near = cKDTree(xyz[seam]).query(xyz)[0] <= step[: Mesh.REFERENCE_LAYERS].sum()
+        radius = scale * Mesh.FEATURE_HEIGHT if hasattr(Mesh, "FEATURE_HEIGHT") else step[: Mesh.REFERENCE_LAYERS].sum()
+        near = cKDTree(xyz[seam]).query(xyz)[0] <= radius
         ids = np.flatnonzero(near)
         local = np.full(len(wall), -1)
         local[ids] = np.arange(len(ids))

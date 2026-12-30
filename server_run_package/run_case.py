@@ -16,8 +16,13 @@ ROOT = Path(__file__).resolve().parent
 SOURCES = {"baseline": ROOT / "baseline", "optimized_v1": ROOT / "optimized_v1",
            "optimized_v2": ROOT, "optimized_v3": ROOT / "optimized_v3",
            "optimized_v4": ROOT / "optimized_v4", "optimized_v5": ROOT / "optimized_v5",
-           "optimized_v6": ROOT / "optimized_v6", "optimized_v7": ROOT / "optimized_v7",
+           "optimized_v6": ROOT / "optimized_v6", "optimized_v6b": ROOT / "optimized_v6b",
+           "optimized_v6c": ROOT / "optimized_v6c", "optimized_v6d": ROOT / "optimized_v6d",
+           "optimized_v7": ROOT / "optimized_v7",
            "optimized_v8": ROOT / "optimized_v8", "optimized_v9": ROOT / "optimized_v9"}
+
+
+V6B_FAMILY = ("optimized_v6b", "optimized_v6c", "optimized_v6d")
 
 
 def canonical_variant(name):
@@ -31,6 +36,7 @@ INPUTS = {
     "rabbit": "latest_r.vtk",
     "f6": "f6.vtk",
     "f6_fixed": "f6_fixed.vtk",
+    "crm70": "CRM_70in_spread.vtk",
     "f6_oldmethod": "f6_oldmethod.vtk",
 }
 STAGE_ENTRY = """
@@ -100,6 +106,8 @@ def run(args):
     variant = args.variant or ("optimized_v2" if args.model == "hashgrid" else "baseline")
     if variant not in SOURCES or (variant != "baseline" and args.model != "hashgrid"):
         raise ValueError("Optimized training requires HashGrid. Use --variant baseline for MLP.")
+    if args.case == "crm70" and (variant not in ("optimized_v6", *V6B_FAMILY, "optimized_v8") or args.no_convex):
+        raise ValueError("crm70 requires optimized_v6, optimized_v6b/c/d or optimized_v8 with convex adaptation.")
     source = SOURCES[variant]
     if args.no_fan and (variant != "optimized_v3" or args.stage not in ("all", "train")):
         raise ValueError("--no-fan is for optimized_v3 training only.")
@@ -119,11 +127,15 @@ def run(args):
             required_files.append(source / "concave_reference.py")
     if args.stage != "plot":
         required_files.extend([input_path, *scripts.values(), source / "config.py", source / "utils.py"])
-        if variant in ("optimized_v5", "optimized_v6", "optimized_v7", "optimized_v8", "optimized_v9"):
+        if args.case == "crm70":
+            required_files.append(ROOT / "crm_settings.py")
+            if variant in V6B_FAMILY:
+                required_files.extend([ROOT / "crm_pair.py", ROOT / "crm_v6b_report.py"])
+        if variant in ("optimized_v5", "optimized_v6", *V6B_FAMILY, "optimized_v7", "optimized_v8", "optimized_v9"):
             required_files.append(source / "concave_check.py")
         if variant in ("optimized_v7", "optimized_v8", "optimized_v9"):
             required_files.append(source / "target_reference.py")
-        if variant in ("optimized_v6", "optimized_v7", "optimized_v8", "optimized_v9"):
+        if variant in ("optimized_v6", *V6B_FAMILY, "optimized_v7", "optimized_v8", "optimized_v9"):
             required_files.extend(source / name for name in (
                 "fan_geometry.py", "concave_reference.py", "convex_reference.py", "fan_check.py"))
     if args.stage in ("check", "all", "generate", "plot"):
@@ -153,6 +165,8 @@ def run(args):
     if args.stage in ("generate", "plot"):
         if args.stage == "generate":
             require_files([checkpoint, geometry])
+            if args.case == "crm70":
+                require_files([config_path])
             if not config_path.is_file():
                 print("This older run has no configuration snapshot. Generation will use the current config.py.")
                 config_path = source / "config.py"
@@ -163,6 +177,9 @@ def run(args):
         (output / "hash").mkdir()
         (output / "old").mkdir()
         shutil.copyfile(source / "config.py", config_path)
+        if args.case == "crm70":
+            from crm_settings import configure
+            identity["crm70"] = configure(input_path, config_path)
         if variant == "optimized_v3":
             identity["fan_disabled_by_cli"] = args.no_fan
             if args.no_fan:
@@ -218,6 +235,9 @@ def run(args):
         stale = [str(path) for path in before if path.stat().st_mtime_ns == before[path]]
         if stale:
             raise RuntimeError("Generation did not refresh these results: " + ", ".join(stale))
+        if args.case == "crm70" and variant in V6B_FAMILY:
+            run_stage(ROOT / "crm_v6b_report.py", None, output, env, "audit", output)
+            require_files([output / "crm_summary.csv", output / "crm_layers.csv"])
     if args.stage in ("plot", "all", "generate"):
         loss_csv = model_dir / "loss_log.csv"
         require_files([loss_csv, output / "ortho_qualities.npy", output / "skewnesses.npy"])

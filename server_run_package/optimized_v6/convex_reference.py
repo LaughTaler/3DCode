@@ -39,7 +39,7 @@ def convex_weights(distance, crease_distance, height):
 
 def add_convex_reference(mesh, normals, guides, reference, concave_alpha, crease_distance):
     h = MeshGeneration.FIRST_LAYER_THICKNESS * MeshGeneration.GROWTH_RATE**np.arange(MeshGeneration.NUM_LAYERS)
-    height = h.sum()
+    height = getattr(MeshGeneration, "FEATURE_HEIGHT", h.sum())
     rows, axes, bounds = fan_sections(mesh, normals, guides, height)
     beta = np.zeros(len(normals))
     result = reference.copy()

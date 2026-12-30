@@ -1258,6 +1258,8 @@ def save_mesh_as_vtk(points_np, prisms_list, vectors_np, base_faces, output_file
     # grid.GetCellData().SetActiveScalars("Patch_ID")  # 默认使用该标签着色
 
     writer = vtk.vtkUnstructuredGridWriter()
+    if getattr(MeshConfig, "BINARY_VTK", False):
+        writer.SetFileTypeToBinary()
     writer.SetFileName(output_filename)
     writer.SetInputData(grid)
     writer.Write()
@@ -1288,6 +1290,8 @@ def save_surface_as_vtk(points_np, faces_list, output_filename):
 
     # 写入文件
     writer = vtk.vtkPolyDataWriter()
+    if getattr(MeshConfig, "BINARY_VTK", False):
+        writer.SetFileTypeToBinary()
     writer.SetFileName(output_filename)
     writer.SetInputData(grid)
     writer.Write()
@@ -1395,7 +1399,7 @@ if __name__ == "__main__":
             print("  - 质量数据已成功保存为 .npy 文件！")
             steps = MeshConfig.FIRST_LAYER_THICKNESS * MeshConfig.GROWTH_RATE**np.arange(MeshConfig.NUM_LAYERS)
             report_layers(all_points_np, generated_prisms, metrics["inverted"],
-                          data, steps.sum(), "concave_check.csv")
+                          data, getattr(MeshConfig, "FEATURE_HEIGHT", steps.sum()), "concave_check.csv")
             report_fans(all_points_np, generated_prisms, metrics["inverted"],
                         data, steps, Path(mesh_save_path).parent)
         else:
