@@ -18,11 +18,12 @@ SOURCES = {"baseline": ROOT / "baseline", "optimized_v1": ROOT / "optimized_v1",
            "optimized_v4": ROOT / "optimized_v4", "optimized_v5": ROOT / "optimized_v5",
            "optimized_v6": ROOT / "optimized_v6", "optimized_v6b": ROOT / "optimized_v6b",
            "optimized_v6c": ROOT / "optimized_v6c", "optimized_v6d": ROOT / "optimized_v6d",
+           "optimized_v6e": ROOT / "optimized_v6e", "optimized_v6f": ROOT / "optimized_v6f",
            "optimized_v7": ROOT / "optimized_v7",
            "optimized_v8": ROOT / "optimized_v8", "optimized_v9": ROOT / "optimized_v9"}
 
 
-V6B_FAMILY = ("optimized_v6b", "optimized_v6c", "optimized_v6d")
+V6B_FAMILY = ("optimized_v6b", "optimized_v6c", "optimized_v6d", "optimized_v6e", "optimized_v6f")
 
 
 def canonical_variant(name):
@@ -107,7 +108,7 @@ def run(args):
     if variant not in SOURCES or (variant != "baseline" and args.model != "hashgrid"):
         raise ValueError("Optimized training requires HashGrid. Use --variant baseline for MLP.")
     if args.case == "crm70" and (variant not in ("optimized_v6", *V6B_FAMILY, "optimized_v8") or args.no_convex):
-        raise ValueError("crm70 requires optimized_v6, optimized_v6b/c/d or optimized_v8 with convex adaptation.")
+        raise ValueError("crm70 requires optimized_v6, optimized_v6b/c/d/e/f or optimized_v8 with convex adaptation.")
     source = SOURCES[variant]
     if args.no_fan and (variant != "optimized_v3" or args.stage not in ("all", "train")):
         raise ValueError("--no-fan is for optimized_v3 training only.")

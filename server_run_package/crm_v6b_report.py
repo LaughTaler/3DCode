@@ -56,7 +56,7 @@ def sections(run, geometry, settings):
 def report(run):
     meta = json.loads((run/"run.json").read_text(encoding="utf8"))
     if meta["variant"] not in V6B_FAMILY or meta["case"] != "crm70":
-        raise ValueError("Expected a CRM70 V6b, V6c or V6d run")
+        raise ValueError("Expected a CRM70 V6b, V6c, V6d, V6e or V6f run")
     with np.load(run/"hash/geometry_data_3d.npz") as geo:
         summary = audit(run, geo, meta["crm70"])
         write_csv(run/"crm_summary.csv", [summary])
